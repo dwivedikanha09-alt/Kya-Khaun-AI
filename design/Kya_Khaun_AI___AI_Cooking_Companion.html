@@ -1,0 +1,1186 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Kya Khaun AI — Decide what to eat, discover what to cook</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Mukta:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-primary": "#ffb598",
+            "background": "#fff7ff",
+            "surface-container-highest": "#ebdef4",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#ffdad3",
+            "surface-dim": "#e3d5eb",
+            "on-primary-fixed": "#360f00",
+            "on-surface": "#201828",
+            "on-primary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed-dim": "#ffb4a5",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#f9edff",
+            "secondary-container": "#fdaf1e",
+            "tertiary-container": "#ff785e",
+            "surface": "#fff7ff",
+            "surface-variant": "#ebdef4",
+            "on-tertiary-fixed-variant": "#8e1300",
+            "surface-container-high": "#f1e3fa",
+            "surface-container": "#f7e9ff",
+            "on-surface-variant": "#584239",
+            "outline-variant": "#dfc0b4",
+            "secondary": "#815600",
+            "primary-fixed-dim": "#ffb598",
+            "on-primary-fixed-variant": "#7e2c00",
+            "on-primary-container": "#652200",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#720d00",
+            "surface-tint": "#a53c00",
+            "on-secondary-fixed-variant": "#624000",
+            "primary-fixed": "#ffdbcd",
+            "on-tertiary-fixed": "#3f0400",
+            "secondary-fixed-dim": "#ffba4b",
+            "surface-container-low": "#fbf0ff",
+            "on-secondary": "#ffffff",
+            "primary-container": "#ff7a3d",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#291800",
+            "tertiary": "#ba1b00",
+            "inverse-surface": "#352d3e",
+            "surface-bright": "#fff7ff",
+            "outline": "#8c7167",
+            "on-background": "#201828",
+            "secondary-fixed": "#ffddb1",
+            "on-secondary-container": "#6a4600",
+            "error-container": "#ffdad6",
+            "primary": "#a53c00"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["\"Baloo 2\""],
+            "body-md": ["Mukta"],
+            "headline-sm": ["\"Baloo 2\""],
+            "body-lg": ["Mukta"],
+            "body-sm": ["Mukta"],
+            "headline-lg": ["\"Baloo 2\""],
+            "headline-lg-mobile": ["\"Baloo 2\""],
+            "label-lg": ["\"Baloo 2\""],
+            "headline-md": ["\"Baloo 2\""],
+            "label-md": ["\"Baloo 2\""],
+            "label-sm": ["\"Baloo 2\""],
+            "display-lg-mobile": ["\"Baloo 2\""]
+          },
+          "fontSize": {
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-lg": ["16px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "18px", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["34px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .spice-gradient {
+      background: linear-gradient(135deg, #ffb020 0%, #ff7a3d 52%, #ff4d2e 100%);
+    }
+    .spice-text-gradient {
+      background: linear-gradient(135deg, #ffb020 0%, #ff7a3d 52%, #ff4d2e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glow-orange {
+      box-shadow: 0 10px 28px -6px rgba(255, 122, 61, 0.35);
+    }
+    .glow-orange-hover:hover {
+      box-shadow: 0 14px 34px -6px rgba(255, 122, 61, 0.48);
+    }
+    .glow-plum {
+      box-shadow: 0 16px 40px -12px rgba(23, 16, 31, 0.24);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes waveDash {
+      to { stroke-dashoffset: -120; }
+    }
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+    .animate-marquee { display: flex; width: max-content; animation: marqueeScroll 24s linear infinite; }
+    .animate-spin-slow { animation: spinSlow 10s linear infinite; }
+    .animate-wave-dash { stroke-dasharray: 12 10; animation: waveDash 4s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float, .animate-marquee, .animate-spin-slow, .animate-wave-dash {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-secondary-fixed" style="background: radial-gradient(circle at 12% 18%, rgba(255, 176, 32, 0.14) 0%, transparent 45%), radial-gradient(circle at 88% 12%, rgba(255, 122, 61, 0.12) 0%, transparent 40%), linear-gradient(160deg, rgb(237, 228, 255) 0%, rgb(249, 236, 255) 45%, rgb(255, 240, 229) 100%);">
+<!-- Fixed Scroll Progress Bar -->
+<div class="fixed top-0 left-0 right-0 h-1.5 z-50 bg-surface-container-highest/60">
+<div class="h-full spice-gradient w-0 transition-all duration-150" id="scroll-progress"></div>
+</div>
+<!-- Fixed Sound Toggle Pill -->
+<button aria-label="Toggle sound effects" class="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-on-surface text-inverse-on-surface font-label-md text-label-md glow-plum hover:scale-105 active:scale-95 transition-all" id="sound-toggle-btn" type="button">
+<span class="material-symbols-outlined text-secondary-container" id="sound-icon">volume_up</span>
+<span id="sound-label">Sound On</span>
+</button>
+<!-- MAIN LANDING VIEW -->
+<main class="w-full max-w-6xl mx-auto px-4 md:px-6 pt-6 pb-16 space-y-10" id="main-view">
+<!-- 1. HERO SECTION (Always-Dark Deep Plum Panel) -->
+<section class="relative overflow-hidden rounded-[26px] bg-on-surface text-inverse-on-surface p-6 md:p-10 glow-plum" id="hero">
+<!-- Animated Flavour Waves SVG -->
+<svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" fill="none" preserveAspectRatio="none" viewBox="0 0 1200 600">
+<defs>
+<linearGradient gradientUnits="userSpaceOnUse" id="wave1" x1="0" x2="1200" y1="0" y2="0">
+<stop offset="0%" stop-color="#ffb020"></stop>
+<stop offset="100%" stop-color="#ff4d2e"></stop>
+</linearGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="wave2" x1="0" x2="1200" y1="0" y2="0">
+<stop offset="0%" stop-color="#80cbc4"></stop>
+<stop offset="100%" stop-color="#ffb020"></stop>
+</linearGradient>
+<linearGradient gradientUnits="userSpaceOnUse" id="wave3" x1="0" x2="1200" y1="0" y2="0">
+<stop offset="0%" stop-color="#ce93d8"></stop>
+<stop offset="100%" stop-color="#ff4d2e"></stop>
+</linearGradient>
+</defs>
+<path class="animate-wave-dash" d="M-50 180 Q 300 60 600 200 T 1250 160" stroke="url(#wave1)" stroke-width="3"></path>
+<path class="animate-wave-dash" d="M-50 320 Q 350 440 700 290 T 1250 340" stroke="url(#wave2)" stroke-width="2.5"></path>
+<path class="animate-wave-dash" d="M-50 470 Q 400 350 800 490 T 1250 420" stroke="url(#wave3)" stroke-width="2"></path>
+</svg>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- Hero Left -->
+<div class="lg:col-span-7 space-y-5">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-inverse-surface/90 text-secondary-fixed font-label-md text-label-md">
+<span class="material-symbols-outlined text-secondary-container text-[18px]">auto_awesome</span>
+<span>Kya Khaun AI • Garam Tadka &amp; Smart Rasoi</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg leading-tight">
+            Aaj kya khaun? <br class="hidden sm:block">
+<span class="spice-text-gradient inline-block transition-all duration-300" id="rotating-dish" style="opacity: 1;">Dosa?</span>
+</h1>
+<p class="font-body-lg text-body-lg text-inverse-on-surface/85 max-w-xl">
+            Decide what to eat, discover what to cook, and never get bored while cooking! Fridge mein jo hai, usse mast khana banao.
+          </p>
+<div class="flex flex-wrap gap-3 pt-1">
+<a class="sfx-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-lg text-label-lg glow-orange glow-orange-hover active:scale-95 transition-all" href="#finder">
+<span class="material-symbols-outlined">kitchen</span>
+<span>Find my dish</span>
+</a>
+<a class="sfx-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-inverse-surface text-inverse-on-surface font-label-lg text-label-lg hover:bg-inverse-surface/80 active:scale-95 transition-all" href="#ai-chef">
+<span class="material-symbols-outlined text-secondary-container">smart_toy</span>
+<span>Ask the AI Chef</span>
+</a>
+</div>
+<div class="flex flex-wrap gap-3 pt-2">
+<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-inverse-surface/80 font-label-sm text-label-sm text-inverse-on-surface/90">
+<span class="material-symbols-outlined text-secondary-container text-[16px]">bolt</span> 15-min Hostel Hacks
+            </span>
+<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-inverse-surface/80 font-label-sm text-label-sm text-inverse-on-surface/90">
+<span class="material-symbols-outlined text-primary-container text-[16px]">music_note</span> Mood-Synced Beats
+            </span>
+<span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-inverse-surface/80 font-label-sm text-label-sm text-inverse-on-surface/90">
+<span class="material-symbols-outlined text-secondary-fixed text-[16px]">mic</span> Voice Cooking Mode
+            </span>
+</div>
+</div>
+<!-- Hero Right: Veg Biryani Photo with Glass Overlay & Floating Chips -->
+<div class="lg:col-span-5 relative">
+<div class="relative rounded-[24px] overflow-hidden glow-plum">
+<img alt="Steaming Veg Biryani in brass handi" class="w-full h-72 md:h-80 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsIPfmqAkFTnPbHImYkUZs86xiDvZXPoYI7MERCfF3YacJXnyL5Q96tsnKg_VydGIIwBlCT1JheGTnsPWLNfXhDWTqV8WlUtyotzPZocLX-6IWT-JdD7p50b1F9_RKk2zvz0M0xWOe5b4MqypXdaTYXYA2mFg_f6EagGhgB31IzzUBpor68G6RhcpuL4llc9XAqba2EhZSHrfY9_x4jLOMOP7KyM0oMxMbLvLnduOX">
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/20 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 p-4 rounded-[20px] bg-on-surface/75 backdrop-blur-md flex items-center justify-between gap-3">
+<div>
+<p class="font-label-sm text-label-sm text-secondary-container">Chef's Top Pick</p>
+<p class="font-headline-sm text-headline-sm text-inverse-on-surface">Hyderabadi Veg Biryani</p>
+</div>
+<span class="px-3 py-1 rounded-full spice-gradient text-on-secondary-fixed font-label-sm text-label-sm">98% Match</span>
+</div>
+</div>
+<!-- Floating Ingredient Chips -->
+<div class="hidden sm:flex absolute -top-3 -left-3 px-3.5 py-1.5 rounded-full bg-surface text-on-surface font-label-sm text-label-sm glow-plum animate-float">
+            🌿 Fresh Mint &amp; Kesar
+          </div>
+<div class="hidden sm:flex absolute top-8 -right-3 px-3.5 py-1.5 rounded-full spice-gradient text-on-secondary-fixed font-label-sm text-label-sm glow-orange animate-float" style="animation-delay: 1.2s;">
+            🔥 30 mins • ₹120
+          </div>
+</div>
+</div>
+<!-- Dish-Name Marquee -->
+<div class="relative z-10 mt-8 pt-4 border-t border-inverse-surface overflow-hidden">
+<div class="animate-marquee gap-6 font-label-md text-label-md text-inverse-on-surface/70">
+<span>🍛 Paneer Butter Masala</span><span>•</span>
+<span>🍚 Veg Dum Biryani</span><span>•</span>
+<span>🥞 Crispy Masala Dosa</span><span>•</span>
+<span>🍜 Tadka Masala Maggi</span><span>•</span>
+<span>🥘 Dal Tadka &amp; Jeera Rice</span><span>•</span>
+<span>🍲 Aloo Paratha &amp; Curd</span><span>•</span>
+<span>🍛 Paneer Butter Masala</span><span>•</span>
+<span>🍚 Veg Dum Biryani</span><span>•</span>
+<span>🥞 Crispy Masala Dosa</span><span>•</span>
+<span>🍜 Tadka Masala Maggi</span>
+</div>
+</div>
+</section>
+<!-- 2. MUMMY JOKE STRIP -->
+<section aria-label="Mummy says" class="rounded-full border-2 border-dashed border-primary-container/60 bg-surface-container-low px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+<div class="flex items-center gap-3 text-center sm:text-left">
+<span class="px-3 py-1 rounded-full spice-gradient text-on-secondary-fixed font-label-sm text-label-sm shrink-0">Mummy says</span>
+<p class="font-body-md text-body-md text-on-surface font-medium" id="mummy-joke-text">"Kuch waste nahi hona chahiye! Kal ki dal se aaj paratha bana lo."</p>
+</div>
+<button class="sfx-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md hover:bg-primary-fixed active:scale-95 transition-all" id="next-joke-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span>Ek aur sunao</span>
+</button>
+</section>
+<!-- 3. FRIDGE FINDER SECTION -->
+<section class="rounded-[26px] bg-on-surface text-inverse-on-surface p-6 md:p-8 glow-plum grid grid-cols-1 lg:grid-cols-12 gap-6" id="ai-chef"><div class="lg:col-span-5 space-y-4"><div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-inverse-surface text-secondary-container font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">psychology</span><span>AI Chef's Pick</span></div><h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg" id="chef-pick-title">Hyderabadi Veg Biryani</h2><div class="space-y-3 text-inverse-on-surface/85 font-body-md text-body-md"><div class="p-3.5 rounded-[18px] bg-inverse-surface/70"><span class="font-label-sm text-label-sm text-secondary-container block">Why this?</span><p id="chef-pick-why">Matches your rice &amp; paneer/veggies, fits your budget, and brings instant comfort.</p></div><div class="p-3.5 rounded-[18px] bg-inverse-surface/70"><span class="font-label-sm text-label-sm text-primary-container block">Chef's Twist</span><p id="chef-pick-twist">Add a pinch of roasted kasuri methi + 1 tsp ghee right before sealing the dum!</p></div><div class="p-3.5 rounded-[18px] bg-inverse-surface/70"><span class="font-label-sm text-label-sm text-secondary-fixed block">While you wait</span><p id="chef-pick-wait">20 mins dum time — perfect for 1 episode or a quick Tadka Groove jam.</p></div></div></div><div class="lg:col-span-7 flex flex-col rounded-[22px] bg-inverse-surface/60 p-4 md:p-5 h-[380px]"><div class="flex items-center justify-between pb-3 border-b border-inverse-surface"><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-secondary-container"></span><span class="font-label-lg text-label-lg">Chat with Chef Tadka</span></div><span class="font-label-sm text-label-sm text-inverse-on-surface/60">Substitutions • Leftovers • Tips</span></div><div class="flex-1 overflow-y-auto py-3 space-y-3 pr-1" id="chat-messages"><div class="p-3 rounded-[16px] bg-inverse-surface text-inverse-on-surface font-body-sm text-body-sm max-w-[85%]">Namaste! 🙏 Ask me anything — "No cream for Paneer?", "Leftover rice ideas?", or "How to make crispy dosa?"</div></div><form class="flex gap-2 pt-2" id="chat-form"><input class="flex-1 px-4 py-2.5 min-h-[44px] rounded-full bg-on-surface text-inverse-on-surface placeholder:text-inverse-on-surface/50 border-none focus:ring-2 focus:ring-primary-container font-body-md text-body-md" id="chat-input" placeholder="Ask Chef Tadka..." type="text"><button class="sfx-btn px-5 py-2.5 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-md text-label-md active:scale-95 transition-all" type="submit">Send</button></form></div></section><section class="rounded-[26px] bg-surface-container-lowest p-6 md:p-8 glow-plum space-y-6" id="finder">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm mb-2">Fridge Finder</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">What's in your fridge today?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Select ingredients, set your budget &amp; mood — we'll handle the magic.</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="sfx-btn inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-primary-fixed active:scale-95 transition-all" id="surprise-btn" type="button">
+<span class="material-symbols-outlined text-primary text-[18px]">casino</span>
+<span>Surprise Me</span>
+</button>
+<button class="sfx-btn inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-secondary-fixed active:scale-95 transition-all" id="leftover-btn" type="button">
+<span class="material-symbols-outlined text-secondary text-[18px]">eco</span>
+<span>Leftover Challenge</span>
+</button>
+</div>
+</div>
+<!-- Ingredient Chips -->
+<div class="space-y-3">
+<div class="flex flex-wrap gap-2" id="ingredient-chips"><button type="button" class="sfx-btn px-4 py-2 min-h-[44px] rounded-full font-label-md text-label-md transition-all spice-gradient text-on-secondary-fixed glow-orange">Paneer</button><button type="button" class="sfx-btn px-4 py-2 min-h-[44px] rounded-full font-label-md text-label-md transition-all spice-gradient text-on-secondary-fixed glow-orange">Rice (Chawal)</button><button type="button" class="sfx-btn px-4 py-2 min-h-[44px] rounded-full font-label-md text-label-md transition-all bg-surface-container-high text-on-surface hover:bg-surface-container-highest">Potato (Aloo)</button><button type="button" class="sfx-btn px-4 py-2 min-h-[44px] rounded-full font-label-md text-label-md transition-all spice-gradient text-on-secondary-fixed glow-orange">Tomato</button><button type="button" class="sfx-btn px-4 py-2 min-h-[44px] rounded-full font-label-md text-label-md transition-all spice-gradient text-on-secondary-fixed glow-orange">Onion</button><button type="button" class="sfx-btn px-4 py-2 min-h-[44px] rounded-full font-label-md text-label-md transition-all bg-surface-container-high text-on-surface hover:bg-surface-container-highest">Curd (Dahi)</button><button type="button" class="sfx-btn px-4 py-2 min-h-[44px] rounded-full font-label-md text-label-md transition-all bg-surface-container-high text-on-surface hover:bg-surface-container-highest">Peas (Matar)</button><button type="button" class="sfx-btn px-4 py-2 min-h-[44px] rounded-full font-label-md text-label-md transition-all bg-surface-container-high text-on-surface hover:bg-surface-container-highest">Maggi</button><button type="button" class="sfx-btn px-4 py-2 min-h-[44px] rounded-full font-label-md text-label-md transition-all bg-surface-container-high text-on-surface hover:bg-surface-container-highest">Bread</button><button type="button" class="sfx-btn px-4 py-2 min-h-[44px] rounded-full font-label-md text-label-md transition-all bg-surface-container-high text-on-surface hover:bg-surface-container-highest">Egg (Anda)</button></div>
+<div class="flex flex-col sm:flex-row gap-2 max-w-md pt-1">
+<input class="flex-1 px-4 py-2.5 min-h-[44px] rounded-full bg-surface-container text-on-surface placeholder:text-on-surface-variant/60 border-none focus:ring-2 focus:ring-primary-container font-body-md text-body-md" id="custom-ingredient-input" placeholder="Add custom ingredient (e.g., Bhindi, Cheese)..." type="text">
+<button class="sfx-btn px-5 py-2.5 min-h-[44px] rounded-full bg-on-surface text-inverse-on-surface font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all" id="add-ingredient-btn" type="button">Add</button>
+</div>
+</div>
+<!-- Controls Grid: Budget, Time, Veg-Only -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+<!-- Budget Slider -->
+<div class="p-4 rounded-[20px] bg-surface-container-low space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface">Budget</span>
+<span class="px-3 py-0.5 rounded-full spice-gradient text-on-secondary-fixed font-label-sm text-label-sm" id="budget-display">₹150 • Comfort</span>
+</div>
+<input class="w-full accent-primary-container cursor-pointer" id="budget-slider" max="400" min="50" step="25" type="range" value="150">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>₹50 Hostel</span>
+<span>₹400 Daawat</span>
+</div>
+</div>
+<!-- Time Buttons -->
+<div class="p-4 rounded-[20px] bg-surface-container-low space-y-2">
+<span class="font-label-md text-label-md text-on-surface block">Time Available</span>
+<div class="flex flex-wrap gap-2" id="time-buttons">
+<button class="time-btn sfx-btn px-3.5 py-2 min-h-[44px] rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm" data-time="15" type="button">15m</button>
+<button class="time-btn sfx-btn px-3.5 py-2 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-sm text-label-sm" data-time="30" type="button">30m</button>
+<button class="time-btn sfx-btn px-3.5 py-2 min-h-[44px] rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm" data-time="45" type="button">45m+</button>
+</div>
+</div>
+<!-- Veg-Only Switch -->
+<div class="p-4 rounded-[20px] bg-surface-container-low flex items-center justify-between">
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Pure Veg Only</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Shudh desi vegetarian</span>
+</div>
+<button aria-checked="true" class="sfx-btn w-14 h-8 rounded-full spice-gradient p-1 transition-all flex items-center justify-end" id="veg-toggle" role="switch" type="button">
+<span class="w-6 h-6 rounded-full bg-surface-container-lowest shadow-sm"></span>
+</button>
+</div>
+</div>
+<!-- 4 Mood Cards -->
+<div class="space-y-3">
+<span class="font-label-md text-label-md text-on-surface block">Pick your cooking mood (re-ranks dishes &amp; music!)</span>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="mood-cards">
+<button class="mood-card sfx-btn relative p-4 rounded-[20px] text-left spice-gradient text-on-secondary-fixed glow-orange transition-all" data-mood="Funny" type="button">
+<span class="mood-check absolute top-3 right-3 material-symbols-outlined text-[20px]">check_circle</span>
+<span class="text-2xl block mb-1">😂</span>
+<span class="font-headline-sm text-headline-sm block">Funny</span>
+<span class="font-body-sm text-body-sm opacity-85">Tadka Groove &amp; Memes</span>
+</button>
+<button class="mood-card sfx-btn relative p-4 rounded-[20px] text-left bg-surface-container-low text-on-surface hover:bg-surface-container transition-all" data-mood="Entertainment" type="button">
+<span class="mood-check hidden absolute top-3 right-3 material-symbols-outlined text-[20px]">check_circle</span>
+<span class="text-2xl block mb-1">🎬</span>
+<span class="font-headline-sm text-headline-sm block">Entertainment</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Party Masala &amp; Reels</span>
+</button>
+<button class="mood-card sfx-btn relative p-4 rounded-[20px] text-left bg-surface-container-low text-on-surface hover:bg-surface-container transition-all" data-mood="Learning" type="button">
+<span class="mood-check hidden absolute top-3 right-3 material-symbols-outlined text-[20px]">check_circle</span>
+<span class="text-2xl block mb-1">🧠</span>
+<span class="font-headline-sm text-headline-sm block">Learning</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Focus Raga &amp; Chef Tips</span>
+</button>
+<button class="mood-card sfx-btn relative p-4 rounded-[20px] text-left bg-surface-container-low text-on-surface hover:bg-surface-container transition-all" data-mood="Relaxing" type="button">
+<span class="mood-check hidden absolute top-3 right-3 material-symbols-outlined text-[20px]">check_circle</span>
+<span class="text-2xl block mb-1">☕</span>
+<span class="font-headline-sm text-headline-sm block">Relaxing</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sukoon Strings &amp; Chai</span>
+</button>
+</div>
+</div>
+<div class="pt-2">
+<button class="sfx-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-lg text-label-lg glow-orange glow-orange-hover active:scale-95 transition-all" id="show-dish-btn" type="button">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span>Show my dish</span>
+</button>
+</div>
+</section>
+<!-- 4. AI CHEF PANEL (Always-Dark Deep Plum) -->
+
+<!-- 5. DISH CARDS GRID -->
+<section class="space-y-5" id="dishes">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm mb-1">Top 5 Personalized</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">Dishes tailored for you</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="dishes-subtitle">Ranked by your fridge, ₹150 budget, 30m &amp; Funny mood</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="dish-cards-grid"><div class="rounded-[24px] bg-surface-container-lowest p-4 glow-plum flex flex-col justify-between space-y-4">
+          <div>
+            <div class="relative rounded-[18px] overflow-hidden mb-3">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIqOP-7h4Y0rAJV9RHEXxYsI_wbHG7XEcr8Z4ow5S0QKh4XIKUoL9tDegrsScmscKqEq30NDRCieOmQSwJKi0L9ab-tAqfMuw9deXHkDd6nUJDRA4sithiFbZUDFkgE8dZ-bBRsD6TTC2lnODx9SctOzxaODdyRc8_JfofUMLdq_euYnnH7hzvmmli3D-SNbGYyUnJGvp0z5IWTPNn8y2OTNREkyWIekQ3ncb2AAxT" alt="Paneer Butter Masala" class="w-full h-44 object-cover">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full spice-gradient text-on-secondary-fixed font-label-sm text-label-sm">78% Match</span>
+              <button type="button" data-fav="paneer" class="fav-btn sfx-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-on-surface/75 text-inverse-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">🟢 Veg</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Funny Pick</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Paneer Butter Masala</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">₹160 • 25 mins • Easy • 480 kcal • 18g protein</p>
+            <p class="font-body-sm text-body-sm text-primary mt-1">Missing: Curd (Dahi)</p>
+          </div>
+          <a href="#/cooking/paneer" class="sfx-btn w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-lg text-label-lg glow-orange-hover active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-[18px]">play_circle</span>
+            <span>Start cooking</span>
+          </a>
+        </div><div class="rounded-[24px] bg-surface-container-lowest p-4 glow-plum flex flex-col justify-between space-y-4">
+          <div>
+            <div class="relative rounded-[18px] overflow-hidden mb-3">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCevjnJGVKuRiY_5nlzLYKClSoYq9oh8lWUfrk5hXUWgmjgNY9tDoZEWAOpGjw8DYYdDdvjXdetthPZoqFWzENjelvzsnSAuJ26qG2nJvSIngTHy4KsuIFJJSSerbXdm2GPOT3iK6fykQ0lZwz2BzrAEWFIJM7JjXZK9B7NC4a20tEGUx3Wf6v4cijM6uOMZiAjVGZVp2QwMGqLMdixA34UbUtLpsAob5gtyzkNduuh" alt="Crispy Masala Dosa" class="w-full h-44 object-cover">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full spice-gradient text-on-secondary-fixed font-label-sm text-label-sm">71% Match</span>
+              <button type="button" data-fav="dosa" class="fav-btn sfx-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-on-surface/75 text-inverse-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">favorite_border</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">🟢 Veg</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Funny Pick</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Crispy Masala Dosa</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">₹80 • 20 mins • Easy • 340 kcal • 9g protein</p>
+            <p class="font-body-sm text-body-sm text-primary mt-1">Missing: Potato (Aloo)</p>
+          </div>
+          <a href="#/cooking/dosa" class="sfx-btn w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-lg text-label-lg glow-orange-hover active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-[18px]">play_circle</span>
+            <span>Start cooking</span>
+          </a>
+        </div><div class="rounded-[24px] bg-surface-container-lowest p-4 glow-plum flex flex-col justify-between space-y-4">
+          <div>
+            <div class="relative rounded-[18px] overflow-hidden mb-3">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsIPfmqAkFTnPbHImYkUZs86xiDvZXPoYI7MERCfF3YacJXnyL5Q96tsnKg_VydGIIwBlCT1JheGTnsPWLNfXhDWTqV8WlUtyotzPZocLX-6IWT-JdD7p50b1F9_RKk2zvz0M0xWOe5b4MqypXdaTYXYA2mFg_f6EagGhgB31IzzUBpor68G6RhcpuL4llc9XAqba2EhZSHrfY9_x4jLOMOP7KyM0oMxMbLvLnduOX" alt="Hyderabadi Veg Biryani" class="w-full h-44 object-cover">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full spice-gradient text-on-secondary-fixed font-label-sm text-label-sm">66% Match</span>
+              <button type="button" data-fav="biryani" class="fav-btn sfx-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-on-surface/75 text-inverse-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">🟢 Veg</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Funny Pick</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Hyderabadi Veg Biryani</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">₹120 • 30 mins • Medium • 420 kcal • 14g protein</p>
+            <p class="font-body-sm text-body-sm text-primary mt-1">Missing: Curd (Dahi), Peas (Matar)</p>
+          </div>
+          <a href="#/cooking/biryani" class="sfx-btn w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-lg text-label-lg glow-orange-hover active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-[18px]">play_circle</span>
+            <span>Start cooking</span>
+          </a>
+        </div><div class="rounded-[24px] bg-surface-container-lowest p-4 glow-plum flex flex-col justify-between space-y-4">
+          <div>
+            <div class="relative rounded-[18px] overflow-hidden mb-3">
+              <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsIPfmqAkFTnPbHImYkUZs86xiDvZXPoYI7MERCfF3YacJXnyL5Q96tsnKg_VydGIIwBlCT1JheGTnsPWLNfXhDWTqV8WlUtyotzPZocLX-6IWT-JdD7p50b1F9_RKk2zvz0M0xWOe5b4MqypXdaTYXYA2mFg_f6EagGhgB31IzzUBpor68G6RhcpuL4llc9XAqba2EhZSHrfY9_x4jLOMOP7KyM0oMxMbLvLnduOX" alt="Tadka Masala Maggi" class="w-full h-44 object-cover">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full spice-gradient text-on-secondary-fixed font-label-sm text-label-sm">58% Match</span>
+              <button type="button" data-fav="maggi" class="fav-btn sfx-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-on-surface/75 text-inverse-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">favorite_border</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">🟢 Veg</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Funny Pick</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">Tadka Masala Maggi</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">₹50 • 12 mins • Super Easy • 310 kcal • 8g protein</p>
+            <p class="font-body-sm text-body-sm text-primary mt-1">Missing: Maggi, Peas (Matar)</p>
+          </div>
+          <a href="#/cooking/maggi" class="sfx-btn w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-lg text-label-lg glow-orange-hover active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-[18px]">play_circle</span>
+            <span>Start cooking</span>
+          </a>
+        </div></div>
+</section>
+<!-- 6. ENTERTAINMENT DECK -->
+<section class="rounded-[26px] bg-surface-container-low p-6 md:p-8 space-y-4" id="entertainment">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm mb-1">While Food Cooks</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Mood Entertainment Deck</h2>
+</div>
+<span class="px-3.5 py-1 rounded-full spice-gradient text-on-secondary-fixed font-label-sm text-label-sm" id="entertainment-mood-badge">Funny Mode</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="entertainment-cards">
+        <div class="p-4 rounded-[20px] bg-surface-container-lowest glow-plum space-y-1">
+          <span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">Standup</span>
+          <h3 class="font-headline-sm text-headline-sm text-on-surface pt-1">Zakir Khan: Kaksha Gyarvi</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">15 mins of pure relatable hostel &amp; mummy comedy.</p>
+        </div>
+      
+        <div class="p-4 rounded-[20px] bg-surface-container-lowest glow-plum space-y-1">
+          <span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">Meme Reel</span>
+          <h3 class="font-headline-sm text-headline-sm text-on-surface pt-1">Indian Kitchen Logic</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Why every dabba has sewing needles instead of biscuits.</p>
+        </div>
+      
+        <div class="p-4 rounded-[20px] bg-surface-container-lowest glow-plum space-y-1">
+          <span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">Podcast</span>
+          <h3 class="font-headline-sm text-headline-sm text-on-surface pt-1">The Desi Tadka Show</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Funny food stories while your onions caramelize.</p>
+        </div>
+      </div>
+</section>
+<!-- 7. KITCHEN DIARY & SMART TOOLS -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6" id="diary">
+<!-- Diary Stats -->
+<div class="lg:col-span-7 rounded-[26px] bg-surface-container-lowest p-6 md:p-8 glow-plum space-y-5">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">Kitchen Diary</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">This Week</span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="p-4 rounded-[20px] bg-surface-container-low text-center">
+<span class="font-headline-lg text-headline-lg text-primary block" id="stat-cooked">3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Cooked</span>
+</div>
+<div class="p-4 rounded-[20px] bg-surface-container-low text-center">
+<span class="font-headline-lg text-headline-lg text-secondary block" id="stat-favs">2</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Favourites</span>
+</div>
+<div class="p-4 rounded-[20px] bg-surface-container-low text-center">
+<span class="font-headline-lg text-headline-lg text-tertiary block" id="stat-saved">₹420</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Saved vs Order</span>
+</div>
+</div>
+<div class="space-y-2">
+<h3 class="font-label-lg text-label-lg text-on-surface">Recent History</h3>
+<ul class="space-y-2 font-body-md text-body-md text-on-surface-variant" id="diary-history-list">
+<li class="flex justify-between p-3 rounded-[16px] bg-surface-container-low"><span>🍛 Paneer Butter Masala</span><span class="font-label-sm text-label-sm text-primary">★ 9.5/10</span></li>
+<li class="flex justify-between p-3 rounded-[16px] bg-surface-container-low"><span>🥞 Crispy Masala Dosa</span><span class="font-label-sm text-label-sm text-primary">★ 9.0/10</span></li>
+</ul>
+</div>
+</div>
+<!-- Smart Grocery List & Substitution Finder -->
+<div class="lg:col-span-5 rounded-[26px] bg-surface-container-lowest p-6 md:p-8 glow-plum space-y-5">
+<h2 class="font-headline-md text-headline-md text-on-surface">Smart Grocery &amp; Swaps</h2>
+<div class="space-y-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant block">Missing Ingredients Checklist</span>
+<div class="space-y-2" id="grocery-list">
+<label class="flex items-center gap-3 p-2.5 rounded-[14px] bg-surface-container-low cursor-pointer">
+<input class="rounded text-primary-container focus:ring-primary-container" type="checkbox">
+<span class="font-body-md text-body-md">Kasuri Methi (1 pack)</span>
+</label>
+<label class="flex items-center gap-3 p-2.5 rounded-[14px] bg-surface-container-low cursor-pointer">
+<input class="rounded text-primary-container focus:ring-primary-container" type="checkbox">
+<span class="font-body-md text-body-md">Fresh Coriander &amp; Mint</span>
+</label>
+</div>
+</div>
+<div class="p-4 rounded-[20px] bg-surface-container space-y-2">
+<span class="font-label-md text-label-md text-on-surface block">Quick Swap Finder</span>
+<select class="w-full rounded-full bg-surface-container-lowest border-none px-4 py-2 font-body-sm text-body-sm focus:ring-2 focus:ring-primary-container" id="swap-select">
+<option value="cream">No Fresh Cream? → Malai + Milk</option>
+<option value="paneer">No Paneer? → Boiled Egg / Tofu / Potato</option>
+<option value="curd">No Curd? → Lemon Juice + Milk</option>
+<option value="ghee">No Ghee? → Butter + 1 drop Oil</option>
+</select>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1" id="swap-result">Whisk 2 tbsp homemade malai with 1 tbsp milk for silky gravy!</p>
+</div>
+</div>
+</section>
+<!-- 8. DISH PHOTOS & CHEF FEEDBACK GRID -->
+<section class="space-y-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Rasoi Showcase &amp; Chef Notes</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<div class="rounded-[24px] overflow-hidden bg-surface-container-lowest glow-plum">
+<img alt="Veg Biryani" class="w-full h-44 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsIPfmqAkFTnPbHImYkUZs86xiDvZXPoYI7MERCfF3YacJXnyL5Q96tsnKg_VydGIIwBlCT1JheGTnsPWLNfXhDWTqV8WlUtyotzPZocLX-6IWT-JdD7p50b1F9_RKk2zvz0M0xWOe5b4MqypXdaTYXYA2mFg_f6EagGhgB31IzzUBpor68G6RhcpuL4llc9XAqba2EhZSHrfY9_x4jLOMOP7KyM0oMxMbLvLnduOX">
+<div class="p-4">
+<p class="font-headline-sm text-headline-sm">Veg Dum Biryani</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">"Perfectly separated basmati grains!" — Chef Tadka</p>
+</div>
+</div>
+<div class="rounded-[24px] overflow-hidden bg-surface-container-lowest glow-plum">
+<img alt="Paneer Butter Masala" class="w-full h-44 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIqOP-7h4Y0rAJV9RHEXxYsI_wbHG7XEcr8Z4ow5S0QKh4XIKUoL9tDegrsScmscKqEq30NDRCieOmQSwJKi0L9ab-tAqfMuw9deXHkDd6nUJDRA4sithiFbZUDFkgE8dZ-bBRsD6TTC2lnODx9SctOzxaODdyRc8_JfofUMLdq_euYnnH7hzvmmli3D-SNbGYyUnJGvp0z5IWTPNn8y2OTNREkyWIekQ3ncb2AAxT">
+<div class="p-4">
+<p class="font-headline-sm text-headline-sm">Paneer Butter Masala</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">"Rich tomato-cashew gravy, restaurant style." — Chef Tadka</p>
+</div>
+</div>
+<div class="rounded-[24px] overflow-hidden bg-surface-container-lowest glow-plum">
+<img alt="Masala Dosa" class="w-full h-44 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCevjnJGVKuRiY_5nlzLYKClSoYq9oh8lWUfrk5hXUWgmjgNY9tDoZEWAOpGjw8DYYdDdvjXdetthPZoqFWzENjelvzsnSAuJ26qG2nJvSIngTHy4KsuIFJJSSerbXdm2GPOT3iK6fykQ0lZwz2BzrAEWFIJM7JjXZK9B7NC4a20tEGUx3Wf6v4cijM6uOMZiAjVGZVp2QwMGqLMdixA34UbUtLpsAob5gtyzkNduuh">
+<div class="p-4">
+<p class="font-headline-sm text-headline-sm">Crispy Masala Dosa</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">"Golden crunch with tangy sambar." — Chef Tadka</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- COOKING MODE VIEW (#/cooking/:recipeId) -->
+<section class="hidden w-full max-w-4xl mx-auto px-4 md:px-6 pt-8 pb-20 space-y-6" id="cooking-view">
+<div class="flex items-center justify-between gap-4">
+<button class="sfx-btn inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md hover:bg-primary-fixed active:scale-95 transition-all" id="exit-cooking-btn" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+<span>Back to Rasoi</span>
+</button>
+<span class="px-4 py-1.5 rounded-full spice-gradient text-on-secondary-fixed font-label-md text-label-md" id="cooking-step-badge">Step 1 of 4</span>
+</div>
+<!-- Recipe Header + Music Player -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-7 rounded-[24px] bg-surface-container-lowest p-5 glow-plum flex gap-4 items-center">
+<img alt="Cooking Dish" class="w-24 h-24 rounded-[18px] object-cover shrink-0" id="cooking-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsIPfmqAkFTnPbHImYkUZs86xiDvZXPoYI7MERCfF3YacJXnyL5Q96tsnKg_VydGIIwBlCT1JheGTnsPWLNfXhDWTqV8WlUtyotzPZocLX-6IWT-JdD7p50b1F9_RKk2zvz0M0xWOe5b4MqypXdaTYXYA2mFg_f6EagGhgB31IzzUBpor68G6RhcpuL4llc9XAqba2EhZSHrfY9_x4jLOMOP7KyM0oMxMbLvLnduOX">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface" id="cooking-title">Hyderabadi Veg Biryani</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="cooking-meta">30 mins • Medium • 420 kcal</p>
+</div>
+</div>
+<!-- Mood Music Player (Always-Dark) -->
+<div class="md:col-span-5 rounded-[24px] bg-on-surface text-inverse-on-surface p-5 glow-plum flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full spice-gradient flex items-center justify-center text-on-secondary-fixed shrink-0" id="vinyl-disc">
+<span class="material-symbols-outlined">album</span>
+</div>
+<div>
+<p class="font-label-md text-label-md" id="music-track-name">Tadka Groove</p>
+<p class="font-label-sm text-label-sm text-inverse-on-surface/70" id="music-mood-label">Funny Mood Beat</p>
+</div>
+</div>
+<button class="sfx-btn w-11 h-11 rounded-full spice-gradient text-on-secondary-fixed flex items-center justify-center active:scale-95 transition-all" id="music-play-btn" type="button">
+<span class="material-symbols-outlined" id="music-play-icon">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-3 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full spice-gradient w-1/4 transition-all duration-300" id="cooking-progress-bar"></div>
+</div>
+<!-- Active Step Card -->
+<div class="rounded-[26px] bg-surface-container-lowest p-6 md:p-8 glow-plum space-y-6" id="cooking-step-card">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<h3 class="font-headline-md text-headline-md text-on-surface" id="cooking-step-title">Prep &amp; Tadka</h3>
+<div class="flex items-center gap-2">
+<button class="sfx-btn inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-primary-fixed" id="voice-guide-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">record_voice_over</span>
+<span>Read Step</span>
+</button>
+<button class="sfx-btn inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-on-surface text-inverse-on-surface font-label-sm text-label-sm" id="timer-btn" type="button">
+<span class="material-symbols-outlined text-secondary-container text-[18px]">timer</span>
+<span id="timer-display">05:00</span>
+</button>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant" id="cooking-step-desc">Heat 2 tbsp ghee in a heavy-bottomed handi. Add bay leaf, cardamom, and sliced onions until golden brown.</p>
+<div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-surface-container-highest">
+<button class="sfx-btn px-5 py-2.5 min-h-[44px] rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md" id="prev-step-btn" type="button">Previous</button>
+<div class="flex gap-2">
+<button class="sfx-btn px-6 py-2.5 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-lg text-label-lg glow-orange" id="next-step-btn" type="button">Next Step</button>
+<button class="hidden sfx-btn px-6 py-2.5 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-lg text-label-lg glow-orange" id="finish-cooking-btn" type="button">Finish Cooking 🎉</button>
+</div>
+</div>
+</div>
+<!-- Finish Success Card -->
+<div class="hidden rounded-[26px] bg-on-surface text-inverse-on-surface p-8 text-center space-y-4 glow-plum" id="cooking-finish-card">
+<div class="text-5xl">🎉🍛✨</div>
+<h3 class="font-headline-lg text-headline-lg">Wah! Kya Baat Hai!</h3>
+<p class="font-body-lg text-body-lg text-inverse-on-surface/85">Dish saved to your Kitchen Diary. AI Chef Score: <span class="text-secondary-container font-bold">9.6 / 10</span></p>
+<button class="sfx-btn px-8 py-3 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-lg text-label-lg" id="back-home-finish-btn" type="button">Back to Rasoi</button>
+</div>
+</section>
+<!-- 9. FOOTER (From Shared Components JSON) -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface shadow-none w-full">
+<div class="w-full max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-center md:text-left">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary block">Kya Khaun AI</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2025 Kya Khaun AI. Made with spice &amp; warmth.</p>
+</div>
+<nav aria-label="Footer navigation" class="flex flex-wrap justify-center gap-6 font-label-md text-label-md">
+<a class="text-primary dark:text-inverse-primary font-bold hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#finder">Fridge Finder</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#ai-chef">AI Chef</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#diary">Kitchen Diary</a>
+<a class="text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#/cooking/biryani">Cooking Mode</a>
+</nav>
+</div>
+</footer>
+<script>
+    // --- WebAudio Sound Effects & Mood Music ---
+    let audioCtx = null;
+    let soundEnabled = true;
+    let musicPlaying = false;
+    let musicInterval = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      return audioCtx;
+    }
+
+    function playClickSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(240, ctx.currentTime + 0.06);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.07);
+      } catch (e) {}
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.sfx-btn')) playClickSound();
+    });
+
+    const soundToggleBtn = document.getElementById('sound-toggle-btn');
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? 'volume_up' : 'volume_off';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Sound On' : 'Sound Off';
+    });
+
+    // --- Scroll Progress ---
+    window.addEventListener('scroll', () => {
+      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      document.getElementById('scroll-progress').style.width = Math.min(100, Math.max(0, scrolled)) + '%';
+    });
+
+    // --- Rotating Hero Dish ---
+    const heroDishes = ['Biryani?', 'Paneer?', 'Maggi?', 'Dosa?'];
+    let heroIdx = 0;
+    setInterval(() => {
+      heroIdx = (heroIdx + 1) % heroDishes.length;
+      const el = document.getElementById('rotating-dish');
+      el.style.opacity = '0';
+      setTimeout(() => {
+        el.textContent = heroDishes[heroIdx];
+        el.style.opacity = '1';
+      }, 200);
+    }, 2400);
+
+    // --- Mummy Jokes ---
+    const mummyJokes = [
+      '"Kuch waste nahi hona chahiye! Kal ki dal se aaj paratha bana lo."',
+      '"Bahar ka khana mat khao, ghar mein 10 minute mein mast pulao ban jayega!"',
+      '"Fridge mein 2 tamatar aur aadha pyaaz hai? Bas, ho gaya dinner!"',
+      '"Ghee thoda aur daalo beta, tabhi toh swaad aayega!"',
+      '"Maggi bhi bana rahe ho toh usme matar aur gajar daal dena."',
+      '"Chai ke saath kuch nahi hai? Poha bana lo, 5 minute lagte hain!"'
+    ];
+    let jokeIdx = 0;
+    document.getElementById('next-joke-btn').addEventListener('click', () => {
+      jokeIdx = (jokeIdx + 1) % mummyJokes.length;
+      document.getElementById('mummy-joke-text').textContent = mummyJokes[jokeIdx];
+    });
+
+    // --- Data: Ingredients & Recipes ---
+    const baseIngredients = ['Paneer', 'Rice (Chawal)', 'Potato (Aloo)', 'Tomato', 'Onion', 'Curd (Dahi)', 'Peas (Matar)', 'Maggi', 'Bread', 'Egg (Anda)'];
+    let selectedIngredients = new Set(['Paneer', 'Rice (Chawal)', 'Tomato', 'Onion']);
+    let currentBudget = 150;
+    let currentTime = 30;
+    let vegOnly = true;
+    let currentMood = 'Funny';
+    let favourites = new Set(['biryani', 'paneer']);
+
+    const recipes = [
+      {
+        id: 'biryani',
+        title: 'Hyderabadi Veg Biryani',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBsIPfmqAkFTnPbHImYkUZs86xiDvZXPoYI7MERCfF3YacJXnyL5Q96tsnKg_VydGIIwBlCT1JheGTnsPWLNfXhDWTqV8WlUtyotzPZocLX-6IWT-JdD7p50b1F9_RKk2zvz0M0xWOe5b4MqypXdaTYXYA2mFg_f6EagGhgB31IzzUBpor68G6RhcpuL4llc9XAqba2EhZSHrfY9_x4jLOMOP7KyM0oMxMbLvLnduOX',
+        veg: true,
+        price: 120,
+        time: 30,
+        difficulty: 'Medium',
+        calories: '420 kcal',
+        protein: '14g',
+        ingredients: ['Rice (Chawal)', 'Onion', 'Tomato', 'Curd (Dahi)', 'Peas (Matar)'],
+        moods: ['Entertainment', 'Relaxing', 'Funny'],
+        steps: [
+          { title: 'Prep & Golden Onions', desc: 'Slice onions thinly and fry in ghee until crisp and golden brown (birista).' },
+          { title: 'Spice & Veggie Base', desc: 'Sauté peas, carrots, and tomatoes with ginger-garlic paste, curd, and biryani masala.' },
+          { title: 'Layer & Dum', desc: 'Layer 70% cooked basmati rice over veggies, top with mint, kesar milk, and birista. Seal and cook 12 mins.' },
+          { title: 'Serve Hot', desc: 'Fluff gently from the side and serve steaming hot with cool boondi raita!' }
+        ]
+      },
+      {
+        id: 'paneer',
+        title: 'Paneer Butter Masala',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBIqOP-7h4Y0rAJV9RHEXxYsI_wbHG7XEcr8Z4ow5S0QKh4XIKUoL9tDegrsScmscKqEq30NDRCieOmQSwJKi0L9ab-tAqfMuw9deXHkDd6nUJDRA4sithiFbZUDFkgE8dZ-bBRsD6TTC2lnODx9SctOzxaODdyRc8_JfofUMLdq_euYnnH7hzvmmli3D-SNbGYyUnJGvp0z5IWTPNn8y2OTNREkyWIekQ3ncb2AAxT',
+        veg: true,
+        price: 160,
+        time: 25,
+        difficulty: 'Easy',
+        calories: '480 kcal',
+        protein: '18g',
+        ingredients: ['Paneer', 'Tomato', 'Onion', 'Curd (Dahi)'],
+        moods: ['Funny', 'Entertainment', 'Learning'],
+        steps: [
+          { title: 'Simmer Gravy Base', desc: 'Boil tomatoes, onions, cashews, and ginger for 8 mins, then blend smooth.' },
+          { title: 'Butter Tadka', desc: 'Melt butter in a pan, add Kashmiri chilli powder and pour in the strained puree.' },
+          { title: 'Simmer Paneer', desc: 'Add paneer cubes, kasuri methi, and a swirl of cream/malai. Simmer 5 mins.' },
+          { title: 'Naan Time', desc: 'Garnish with coriander and serve with hot butter naan or jeera rice.' }
+        ]
+      },
+      {
+        id: 'dosa',
+        title: 'Crispy Masala Dosa',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCevjnJGVKuRiY_5nlzLYKClSoYq9oh8lWUfrk5hXUWgmjgNY9tDoZEWAOpGjw8DYYdDdvjXdetthPZoqFWzENjelvzsnSAuJ26qG2nJvSIngTHy4KsuIFJJSSerbXdm2GPOT3iK6fykQ0lZwz2BzrAEWFIJM7JjXZK9B7NC4a20tEGUx3Wf6v4cijM6uOMZiAjVGZVp2QwMGqLMdixA34UbUtLpsAob5gtyzkNduuh',
+        veg: true,
+        price: 80,
+        time: 20,
+        difficulty: 'Easy',
+        calories: '340 kcal',
+        protein: '9g',
+        ingredients: ['Potato (Aloo)', 'Onion', 'Rice (Chawal)'],
+        moods: ['Learning', 'Relaxing', 'Funny'],
+        steps: [
+          { title: 'Aloo Masala', desc: 'Temper mustard seeds, curry leaves, and onions. Mash boiled potatoes with turmeric.' },
+          { title: 'Spread Batter', desc: 'Pour ladle of fermented batter on hot tawa and spread in thin outward spirals.' },
+          { title: 'Crisp & Stuff', desc: 'Drizzle ghee/oil, place aloo masala in center, and fold when golden crisp.' },
+          { title: 'Chutney & Sambar', desc: 'Serve immediately with coconut chutney and piping hot sambar!' }
+        ]
+      },
+      {
+        id: 'maggi',
+        title: 'Tadka Masala Maggi',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBsIPfmqAkFTnPbHImYkUZs86xiDvZXPoYI7MERCfF3YacJXnyL5Q96tsnKg_VydGIIwBlCT1JheGTnsPWLNfXhDWTqV8WlUtyotzPZocLX-6IWT-JdD7p50b1F9_RKk2zvz0M0xWOe5b4MqypXdaTYXYA2mFg_f6EagGhgB31IzzUBpor68G6RhcpuL4llc9XAqba2EhZSHrfY9_x4jLOMOP7KyM0oMxMbLvLnduOX',
+        veg: true,
+        price: 50,
+        time: 12,
+        difficulty: 'Super Easy',
+        calories: '310 kcal',
+        protein: '8g',
+        ingredients: ['Maggi', 'Onion', 'Tomato', 'Peas (Matar)'],
+        moods: ['Funny', 'Entertainment'],
+        steps: [
+          { title: 'Veggie Tadka', desc: 'Sauté finely chopped onion, tomato, and green peas in butter.' },
+          { title: 'Boil & Masala', desc: 'Add 1.5 cups water, tastemaker, and a pinch of garam masala.' },
+          { title: 'Slurp Ready', desc: 'Cook noodles 2 mins until saucy. Top with cheese or coriander!' }
+        ]
+      },
+      {
+        id: 'egg-bhurji',
+        title: 'Street-Style Egg Bhurji',
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBIqOP-7h4Y0rAJV9RHEXxYsI_wbHG7XEcr8Z4ow5S0QKh4XIKUoL9tDegrsScmscKqEq30NDRCieOmQSwJKi0L9ab-tAqfMuw9deXHkDd6nUJDRA4sithiFbZUDFkgE8dZ-bBRsD6TTC2lnODx9SctOzxaODdyRc8_JfofUMLdq_euYnnH7hzvmmli3D-SNbGYyUnJGvp0z5IWTPNn8y2OTNREkyWIekQ3ncb2AAxT',
+        veg: false,
+        price: 70,
+        time: 15,
+        difficulty: 'Easy',
+        calories: '290 kcal',
+        protein: '19g',
+        ingredients: ['Egg (Anda)', 'Onion', 'Tomato', 'Bread'],
+        moods: ['Funny', 'Learning'],
+        steps: [
+          { title: 'Onion Tomato Masala', desc: 'Sauté onions, green chillies, and tomatoes with pav bhaji masala.' },
+          { title: 'Scramble', desc: 'Crack in eggs and scramble gently on medium heat until soft and fluffy.' },
+          { title: 'Toast Pav/Bread', desc: 'Toast buttered bread and serve hot with lemon wedge.' }
+        ]
+      }
+    ];
+
+    // --- Render Ingredient Chips ---
+    function renderIngredients() {
+      const container = document.getElementById('ingredient-chips');
+      container.innerHTML = '';
+      baseIngredients.forEach(ing => {
+        const active = selectedIngredients.has(ing);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `sfx-btn px-4 py-2 min-h-[44px] rounded-full font-label-md text-label-md transition-all ${
+          active ? 'spice-gradient text-on-secondary-fixed glow-orange' : 'bg-surface-container-high text-on-surface hover:bg-surface-container-highest'
+        }`;
+        btn.textContent = ing;
+        btn.onclick = () => {
+          if (selectedIngredients.has(ing)) selectedIngredients.delete(ing);
+          else selectedIngredients.add(ing);
+          renderIngredients();
+          renderDishes();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    document.getElementById('add-ingredient-btn').addEventListener('click', () => {
+      const input = document.getElementById('custom-ingredient-input');
+      const val = input.value.trim();
+      if (val) {
+        if (!baseIngredients.includes(val)) baseIngredients.push(val);
+        selectedIngredients.add(val);
+        input.value = '';
+        renderIngredients();
+        renderDishes();
+      }
+    });
+
+    // --- Budget, Time, Veg, Mood Controls ---
+    document.getElementById('budget-slider').addEventListener('input', (e) => {
+      currentBudget = Number(e.target.value);
+      const tag = currentBudget <= 100 ? 'Hostel' : currentBudget >= 300 ? 'Daawat' : 'Comfort';
+      document.getElementById('budget-display').textContent = `₹${currentBudget} • ${tag}`;
+      renderDishes();
+    });
+
+    document.querySelectorAll('.time-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTime = Number(btn.dataset.time);
+        document.querySelectorAll('.time-btn').forEach(b => {
+          b.className = 'time-btn sfx-btn px-3.5 py-2 min-h-[44px] rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm';
+        });
+        btn.className = 'time-btn sfx-btn px-3.5 py-2 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-sm text-label-sm';
+        renderDishes();
+      });
+    });
+
+    document.getElementById('veg-toggle').addEventListener('click', function() {
+      vegOnly = !vegOnly;
+      this.setAttribute('aria-checked', vegOnly);
+      this.className = `sfx-btn w-14 h-8 rounded-full p-1 transition-all flex items-center ${vegOnly ? 'spice-gradient justify-end' : 'bg-surface-container-highest justify-start'}`;
+      renderDishes();
+    });
+
+    document.querySelectorAll('.mood-card').forEach(card => {
+      card.addEventListener('click', () => {
+        currentMood = card.dataset.mood;
+        document.querySelectorAll('.mood-card').forEach(c => {
+          c.className = 'mood-card sfx-btn relative p-4 rounded-[20px] text-left bg-surface-container-low text-on-surface hover:bg-surface-container transition-all';
+          c.querySelector('.mood-check').classList.add('hidden');
+        });
+        card.className = 'mood-card sfx-btn relative p-4 rounded-[20px] text-left spice-gradient text-on-secondary-fixed glow-orange transition-all';
+        card.querySelector('.mood-check').classList.remove('hidden');
+        renderDishes();
+        renderEntertainment();
+      });
+    });
+
+    document.getElementById('surprise-btn').addEventListener('click', () => {
+      selectedIngredients = new Set(baseIngredients.sort(() => 0.5 - Math.random()).slice(0, 4));
+      renderIngredients();
+      renderDishes();
+      document.getElementById('dishes').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('leftover-btn').addEventListener('click', () => {
+      selectedIngredients = new Set(['Rice (Chawal)', 'Onion', 'Tomato']);
+      renderIngredients();
+      renderDishes();
+      document.getElementById('dishes').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('show-dish-btn').addEventListener('click', () => {
+      renderDishes();
+      document.getElementById('dishes').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // --- Render Dish Cards ---
+    function renderDishes() {
+      const grid = document.getElementById('dish-cards-grid');
+      grid.innerHTML = '';
+      document.getElementById('dishes-subtitle').textContent = `Ranked by your fridge, ₹${currentBudget} budget, ${currentTime}m & ${currentMood} mood`;
+
+      const scored = recipes
+        .filter(r => !vegOnly || r.veg)
+        .map(r => {
+          const matches = r.ingredients.filter(i => selectedIngredients.has(i)).length;
+          const matchPct = Math.min(99, Math.round((matches / r.ingredients.length) * 80 + (r.moods.includes(currentMood) ? 18 : 5)));
+          const missing = r.ingredients.filter(i => !selectedIngredients.has(i));
+          return { ...r, matchPct, missing };
+        })
+        .sort((a, b) => b.matchPct - a.matchPct)
+        .slice(0, 5);
+
+      if (scored.length > 0) {
+        document.getElementById('chef-pick-title').textContent = scored[0].title;
+      }
+
+      scored.forEach(r => {
+        const isFav = favourites.has(r.id);
+        const card = document.createElement('div');
+        card.className = 'rounded-[24px] bg-surface-container-lowest p-4 glow-plum flex flex-col justify-between space-y-4';
+        card.innerHTML = `
+          <div>
+            <div class="relative rounded-[18px] overflow-hidden mb-3">
+              <img src="${r.img}" alt="${r.title}" class="w-full h-44 object-cover">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full spice-gradient text-on-secondary-fixed font-label-sm text-label-sm">${r.matchPct}% Match</span>
+              <button type="button" data-fav="${r.id}" class="fav-btn sfx-btn absolute top-3 right-3 w-9 h-9 rounded-full bg-on-surface/75 text-inverse-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' ${isFav ? 1 : 0};">${isFav ? 'favorite' : 'favorite_border'}</span>
+              </button>
+            </div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">${r.veg ? '🟢 Veg' : '🔴 Non-Veg'}</span>
+              ${r.moods.includes(currentMood) ? `<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">${currentMood} Pick</span>` : ''}
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface">${r.title}</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">₹${r.price} • ${r.time} mins • ${r.difficulty} • ${r.calories} • ${r.protein} protein</p>
+            <p class="font-body-sm text-body-sm text-primary mt-1">${r.missing.length ? 'Missing: ' + r.missing.join(', ') : 'All ingredients ready!'}</p>
+          </div>
+          <a href="#/cooking/${r.id}" class="sfx-btn w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full spice-gradient text-on-secondary-fixed font-label-lg text-label-lg glow-orange-hover active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-[18px]">play_circle</span>
+            <span>Start cooking</span>
+          </a>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.querySelectorAll('.fav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.fav;
+          if (favourites.has(id)) favourites.delete(id);
+          else favourites.add(id);
+          document.getElementById('stat-favs').textContent = favourites.size;
+          renderDishes();
+        });
+      });
+    }
+
+    // --- Entertainment Deck ---
+    const entertainmentData = {
+      Funny: [
+        { type: 'Standup', title: 'Zakir Khan: Kaksha Gyarvi', desc: '15 mins of pure relatable hostel & mummy comedy.' },
+        { type: 'Meme Reel', title: 'Indian Kitchen Logic', desc: 'Why every dabba has sewing needles instead of biscuits.' },
+        { type: 'Podcast', title: 'The Desi Tadka Show', desc: 'Funny food stories while your onions caramelize.' }
+      ],
+      Entertainment: [
+        { type: 'Movie', title: '3 Idiots (Best Scenes)', desc: 'Classic comfort watch while biryani is on dum.' },
+        { type: 'Playlist', title: 'Bollywood Tadka Hits', desc: 'Upbeat masala tracks to dance around the stove.' },
+        { type: 'Show', title: 'MasterChef India Clips', desc: 'Get inspired by dramatic plating!' }
+      ],
+      Learning: [
+        { type: 'Chef Tip', title: 'Science of Bhuna Masala', desc: 'Why slow-cooking onions unlocks natural sweetness.' },
+        { type: 'Podcast', title: 'History of Indian Spices', desc: 'How black pepper & cardamom shaped world trade.' },
+        { type: 'Skill', title: 'Knife Skills 101', desc: 'Chop onions in 30 seconds without tears.' }
+      ],
+      Relaxing: [
+        { type: 'Ambient', title: 'Monsoon Chai & Lo-Fi', desc: 'Soft acoustic sitar & rain sounds.' },
+        { type: 'Story', title: 'Grandma’s Rasoi Tales', desc: 'Soothing stories of Sunday family lunches.' },
+        { type: 'Breath', title: 'Mindful Cooking', desc: 'Slow down, smell the tadka, enjoy the moment.' }
+      ]
+    };
+
+    function renderEntertainment() {
+      const badge = document.getElementById('entertainment-mood-badge');
+      badge.textContent = `${currentMood} Mode`;
+      const container = document.getElementById('entertainment-cards');
+      container.innerHTML = (entertainmentData[currentMood] || entertainmentData.Funny).map(item => `
+        <div class="p-4 rounded-[20px] bg-surface-container-lowest glow-plum space-y-1">
+          <span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">${item.type}</span>
+          <h3 class="font-headline-sm text-headline-sm text-on-surface pt-1">${item.title}</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // --- AI Chef Chatbot ---
+    document.getElementById('chat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+      const box = document.getElementById('chat-messages');
+      box.innerHTML += `<div class="p-3 rounded-[16px] spice-gradient text-on-secondary-fixed font-body-sm text-body-sm max-w-[85%] ml-auto">${msg}</div>`;
+      input.value = '';
+
+      let reply = "Great question! Try adding a pinch of kasuri methi and 1 tsp ghee at the end for instant restaurant aroma.";
+      const lower = msg.toLowerCase();
+      if (lower.includes('cream') || lower.includes('malai')) reply = "No cream? Whisk 2 tbsp homemade malai with 1 tbsp milk — works like magic!";
+      else if (lower.includes('leftover') || lower.includes('rice')) reply = "Leftover rice? Make 10-min Tadka Jeera Fried Rice with peas, soy, and garam masala!";
+      else if (lower.includes('dosa') || lower.includes('crispy')) reply = "For crispy dosa: sprinkle a little water on hot tawa, wipe it, then spread batter thin!";
+
+      setTimeout(() => {
+        box.innerHTML += `<div class="p-3 rounded-[16px] bg-inverse-surface text-inverse-on-surface font-body-sm text-body-sm max-w-[85%]">${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 300);
+    });
+
+    // --- Swap Finder ---
+    const swaps = {
+      cream: 'Whisk 2 tbsp homemade malai with 1 tbsp milk for silky gravy!',
+      paneer: 'Use boiled cubed potatoes, tofu, or boiled eggs with the same masala.',
+      curd: 'Mix 1 tsp lemon juice into 1/2 cup warm milk and rest 5 mins.',
+      ghee: 'Use unsalted butter with 1 drop of neutral oil so it doesn’t burn.'
+    };
+    document.getElementById('swap-select').addEventListener('change', (e) => {
+      document.getElementById('swap-result').textContent = swaps[e.target.value];
+    });
+
+    // --- Cooking Mode Router (#/cooking/:recipeId) ---
+    let activeRecipe = recipes[0];
+    let stepIdx = 0;
+
+    function handleRoute() {
+      const hash = window.location.hash;
+      const mainView = document.getElementById('main-view');
+      const cookView = document.getElementById('cooking-view');
+      if (hash.startsWith('#/cooking/')) {
+        const id = hash.replace('#/cooking/', '');
+        activeRecipe = recipes.find(r => r.id === id) || recipes[0];
+        stepIdx = 0;
+        mainView.classList.add('hidden');
+        cookView.classList.remove('hidden');
+        document.getElementById('cooking-finish-card').classList.add('hidden');
+        document.getElementById('cooking-step-card').classList.remove('hidden');
+        renderCookingStep();
+        window.scrollTo(0, 0);
+      } else {
+        cookView.classList.add('hidden');
+        mainView.classList.remove('hidden');
+      }
+    }
+
+    function renderCookingStep() {
+      document.getElementById('cooking-img').src = activeRecipe.img;
+      document.getElementById('cooking-title').textContent = activeRecipe.title;
+      document.getElementById('cooking-meta').textContent = `${activeRecipe.time} mins • ${activeRecipe.difficulty} • ${activeRecipe.calories}`;
+      const total = activeRecipe.steps.length;
+      const step = activeRecipe.steps[stepIdx];
+      document.getElementById('cooking-step-badge').textContent = `Step ${stepIdx + 1} of ${total}`;
+      document.getElementById('cooking-step-title').textContent = step.title;
+      document.getElementById('cooking-step-desc').textContent = step.desc;
+      document.getElementById('cooking-progress-bar').style.width = `${((stepIdx + 1) / total) * 100}%`;
+
+      document.getElementById('prev-step-btn').disabled = stepIdx === 0;
+      if (stepIdx === total - 1) {
+        document.getElementById('next-step-btn').classList.add('hidden');
+        document.getElementById('finish-cooking-btn').classList.remove('hidden');
+      } else {
+        document.getElementById('next-step-btn').classList.remove('hidden');
+        document.getElementById('finish-cooking-btn').classList.add('hidden');
+      }
+    }
+
+    document.getElementById('prev-step-btn').addEventListener('click', () => {
+      if (stepIdx > 0) { stepIdx--; renderCookingStep(); }
+    });
+    document.getElementById('next-step-btn').addEventListener('click', () => {
+      if (stepIdx < activeRecipe.steps.length - 1) { stepIdx++; renderCookingStep(); }
+    });
+    document.getElementById('finish-cooking-btn').addEventListener('click', () => {
+      document.getElementById('cooking-step-card').classList.add('hidden');
+      document.getElementById('cooking-finish-card').classList.remove('hidden');
+      const cookedEl = document.getElementById('stat-cooked');
+      cookedEl.textContent = Number(cookedEl.textContent) + 1;
+    });
+    document.getElementById('exit-cooking-btn').addEventListener('click', () => { window.location.hash = ''; });
+    document.getElementById('back-home-finish-btn').addEventListener('click', () => { window.location.hash = ''; });
+
+    document.getElementById('voice-guide-btn').addEventListener('click', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(activeRecipe.steps[stepIdx].desc);
+        window.speechSynthesis.speak(utter);
+      }
+    });
+
+    // Simple Mood Music Loop
+    document.getElementById('music-play-btn').addEventListener('click', () => {
+      musicPlaying = !musicPlaying;
+      document.getElementById('music-play-icon').textContent = musicPlaying ? 'pause' : 'play_arrow';
+      document.getElementById('vinyl-disc').classList.toggle('animate-spin-slow', musicPlaying);
+      if (musicPlaying) {
+        const notes = [261.63, 293.66, 329.63, 392.00, 440.00];
+        let n = 0;
+        musicInterval = setInterval(() => {
+          if (!soundEnabled) return;
+          try {
+            const ctx = getAudioCtx();
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.value = notes[n % notes.length];
+            g.gain.setValueAtTime(0.05, ctx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.36);
+            n++;
+          } catch (e) {}
+        }, 420);
+      } else {
+        clearInterval(musicInterval);
+      }
+    });
+
+    window.addEventListener('hashchange', handleRoute);
+
+    // Init
+    renderIngredients();
+    renderDishes();
+    renderEntertainment();
+    handleRoute();
+  </script>
+
+
+</body></html>

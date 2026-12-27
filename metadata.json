@@ -1,0 +1,6 @@
+{
+  "name": "Kya Khaun AI",
+  "description": "Decide what to eat, discover what to cook, and enjoy mood-synced cooking guidance with Chef Tadka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
