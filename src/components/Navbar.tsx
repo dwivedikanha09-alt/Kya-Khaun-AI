@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
   onNavigateSection: (sectionId: string) => void;
@@ -24,17 +25,18 @@ export function Navbar({ onNavigateSection, onStartCooking, onGoHome }: NavbarPr
 
   return (
     <header className="sticky top-1.5 z-40 w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-3">
-      <div className="w-full h-16 px-5 sm:px-6 rounded-full bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/40 glow-plum flex items-center justify-between gap-8">
-        {/* Zone 1: Single-element Brand Wordmark */}
+      <div className="w-full h-16 px-4 sm:px-6 rounded-full bg-surface-container-lowest/85 backdrop-blur-md border border-outline-variant/40 glow-plum flex items-center justify-between gap-8">
+        {/* Zone 1: Custom Kitchen Logo + Brand Wordmark */}
         <button
           type="button"
           onClick={() => {
             setMobileOpen(false);
             onGoHome();
           }}
-          className="font-headline-md text-headline-md font-bold text-primary whitespace-nowrap shrink-0 cursor-pointer hover:opacity-85 transition-opacity"
+          className="inline-flex items-center gap-2.5 font-headline-md text-headline-md font-bold text-primary whitespace-nowrap shrink-0 cursor-pointer hover:opacity-85 transition-opacity"
         >
-          Kya Khaun AI
+          <BrandLogo size={38} />
+          <span>Kya Khaun AI</span>
         </button>
 
         {/* Zone 2: 5 concise single-line text nav links */}

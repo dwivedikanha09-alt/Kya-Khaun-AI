@@ -4,6 +4,7 @@ import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { ChaosLabSection } from './components/ChaosLabSection';
 import { CookingModeView } from './components/CookingModeView';
 import { DishCardsGrid } from './components/DishCardsGrid';
+import { DramaReactor, type DramaEvent, type DramaKind } from './components/DramaReactor';
 import { EntertainmentDeck } from './components/EntertainmentDeck';
 import { Footer } from './components/Footer';
 import { FridgeFinderSection } from './components/FridgeFinderSection';
@@ -21,8 +22,24 @@ import {
   RECIPES,
 } from './data/kitchenData';
 import type { DiaryEntry, GroceryItem, Mood, Recipe, ScoredRecipe } from './types/kitchen';
-import { playChaosSiren, playClickSound, playDramaticSfx } from './utils/audio';
+import {
+  playChaosSiren,
+  playClickSound,
+  playCryViolin,
+  playDramaticSfx,
+  playHypePop,
+  playPanicBeep,
+  playRoastBuzz,
+} from './utils/audio';
 import type { EconomyMode } from './utils/economy';
+
+const RANDOM_DRAMAS: Array<{ kind: DramaKind; emoji: string; line: string; intensity: number }> = [
+  { kind: 'ROAST', emoji: '🤦', line: 'Fridge 10 baar kholne se Paneer khud spawn nahi hoga bhai!', intensity: 74 },
+  { kind: 'CRY', emoji: '😭', line: 'Swiggy ka cart dekh ke mere aasu nikal aaye — ghar pe banao na!', intensity: 88 },
+  { kind: 'PANIC', emoji: '🚨', line: 'BHAI GAS BAND HAI NA?! Mujhe jalne ki smell aa rahi hai!', intensity: 95 },
+  { kind: 'SHAME', emoji: '👀', line: 'Sharma ji ke bete ne 15 min mein Dal Makhani seekh li — aur tum?', intensity: 81 },
+  { kind: 'HYPE', emoji: '🔥', line: 'OH BHAI! Aaj toh 10 No. Market ka chef bhi tumse tips lega!', intensity: 67 },
+];
 
 interface EmojiBurstItem {
   id: string;
@@ -122,6 +139,9 @@ export default function App() {
   const [scrollPct, setScrollPct] = useState(0);
   const [cookingRecipeId, setCookingRecipeId] = useState<string | null>(() => getRecipeIdFromHash());
   const [toast, setToast] = useState<string | null>(null);
+  const [dramaEvent, setDramaEvent] = useState<DramaEvent | null>(null);
+  const dramaTimerRef = useRef<number | null>(null);
+  const budgetDramaTimerRef = useRef<number | null>(null);
 
   const soundRef = useRef(soundEnabled);
   soundRef.current = soundEnabled;
@@ -226,30 +246,59 @@ export default function App() {
     window.setTimeout(() => setShaking(false), 480);
   }, []);
 
+  const triggerDrama = useCallback(
+    (kind: DramaKind, emoji: string, line: string, intensity = 72, playSound = true) => {
+      const next: DramaEvent = { id: Date.now() + Math.random(), kind, emoji, line, intensity };
+      setDramaEvent(next);
+      if (dramaTimerRef.current) window.clearTimeout(dramaTimerRef.current);
+      dramaTimerRef.current = window.setTimeout(() => {
+        setDramaEvent((curr) => (curr && curr.id === next.id ? null : curr));
+      }, 4200);
+
+      if (playSound) {
+        if (kind === 'CRY') playCryViolin(soundRef.current);
+        else if (kind === 'ROAST' || kind === 'SHAME') playRoastBuzz(soundRef.current);
+        else if (kind === 'PANIC') playPanicBeep(soundRef.current);
+        else playHypePop(soundRef.current);
+      }
+    },
+    [],
+  );
+
+  const triggerRandomDrama = useCallback(() => {
+    const pick = RANDOM_DRAMAS[Math.floor(Math.random() * RANDOM_DRAMAS.length)];
+    triggerDrama(pick.kind, pick.emoji, pick.line, pick.intensity);
+    if (pick.kind === 'PANIC') triggerShake();
+  }, [triggerDrama, triggerShake]);
+
   const handlePressDoNotPress = useCallback(() => {
     setChaosLevel((prev) => {
       const next = Math.min(3, prev + 1);
-      if (next === 1) showToast('😱 ARE YAAR! Bola tha mat dabao! Tadka jalne laga!');
-      else if (next === 2) showToast('🚨 MP Nagar siren ON! Signal pe fas gaye kya?');
-      else showToast('🔥 FULL BHOPAL CHAOS! Bribe 1 Samosa to calm down!');
+      if (next === 1) {
+        triggerDrama('PANIC', '😱', 'ARE YAAR! Bola tha mat dabao! Tadka jal raha hai!', 84, false);
+      } else if (next === 2) {
+        triggerDrama('PANIC', '🚨', 'MP Nagar siren ON! Jyoti Talkies se smokeee dikh raha!', 92, false);
+      } else {
+        triggerDrama('CRY', '😭', 'FULL BHOPAL CHAOS! Ab 1 Samosa bribe deke shaant karo!', 100, false);
+      }
       return next;
     });
     setAttendancePct((prev) => Math.max(68, prev - 1));
     playChaosSiren(soundRef.current);
     triggerShake();
     spawnEmojiBurst(['🚨', '🔥', '🥟', '☕', '🌶️', '🛵']);
-  }, [showToast, spawnEmojiBurst, triggerShake]);
+  }, [triggerDrama, spawnEmojiBurst, triggerShake]);
 
   const handleCalmDown = useCallback(() => {
     if (samosaBalance > 0) {
       setSamosaBalance((prev) => prev - 1);
-      showToast('🥟 1 Samosa bribe accepted! Kitchen is peaceful again.');
+      triggerDrama('HYPE', '🥟', '1 Samosa bribe accepted! Chef Tadka wapas shaant ho gaya!', 35);
     } else {
-      showToast('Udaar pe shaant kar diya — jaldi kuch cook karo!');
+      triggerDrama('ROAST', '🤨', 'Udaar pe shaant kar raha hoon — jaldi kuch cook karo!', 58);
     }
     setChaosLevel(0);
     setAttendancePct((prev) => Math.min(92, prev + 2));
-  }, [samosaBalance, showToast]);
+  }, [samosaBalance, triggerDrama]);
 
   const handleReverseCancel = useCallback(() => {
     setChaosLevel((prev) => Math.min(3, prev + 1));
@@ -257,34 +306,36 @@ export default function App() {
     playDramaticSfx(soundRef.current);
     triggerShake();
     spawnEmojiBurst(['☕', '🙃', '🚨']);
-    showToast('🙃 Reverse logic! "Cancel" added +1 Chaos AND +1 free Chai!');
-  }, [showToast, spawnEmojiBurst, triggerShake]);
+    triggerDrama('ROAST', '🙃', 'Reverse logic! "Cancel" ne +1 Chaos AND +1 free Chai de di!', 89, false);
+  }, [triggerDrama, spawnEmojiBurst, triggerShake]);
 
   const handleRefuseLogout = useCallback(() => {
     playDramaticSfx(soundRef.current);
     triggerShake();
-    showToast('🙅 Log Out denied! Bina khaye kahan ja rahe ho? Mummy ne dekh liya!');
-  }, [showToast, triggerShake]);
+    triggerDrama('SHAME', '🙅', 'Log Out denied! Bina khaye kahan ja rahe ho? Mummy dekh rahi hain!', 96, false);
+  }, [triggerDrama, triggerShake]);
 
   const handleClaimBribeBonus = useCallback(() => {
     setSamosaBalance((prev) => prev + 2);
     setChaiBalance((prev) => prev + 1);
     setAttendancePct((prev) => Math.min(95, prev + 1));
     spawnEmojiBurst(['🥟', '☕', '🎉']);
-  }, [spawnEmojiBurst]);
+    triggerDrama('HYPE', '🎉', 'Mess uncle ko chai se patta liya! +2 Samosas credited!', 72);
+  }, [spawnEmojiBurst, triggerDrama]);
 
   const handleVegToggle = useCallback(() => {
     setVegOnly((prev) => {
       const next = !prev;
       if (!next) {
         playDramaticSfx(soundRef.current);
-        showToast('😱 SHARM KARO! Sharma ji ki mummy ko pata chal gaya (Non-Veg unlocked)!');
+        triggerShake();
+        triggerDrama('SHAME', '😱', 'SHARM KARO! Sharma ji ki mummy ko pata chal gaya (Non-Veg ON)!', 94, false);
       } else {
-        showToast('😇 Sanskari Pure Veg mode restored!');
+        triggerDrama('HYPE', '😇', 'Sanskari Pure Veg mode restored! Mummy proud hai!', 30);
       }
       return next;
     });
-  }, [showToast]);
+  }, [triggerDrama, triggerShake]);
 
   const allIngredients = useMemo(
     () => [...BASE_INGREDIENTS, ...customIngredients.filter((c) => !BASE_INGREDIENTS.includes(c))],
@@ -318,7 +369,28 @@ export default function App() {
   }, [cookingRecipeId]);
 
   const handleToggleIngredient = (ing: string) => {
-    setSelectedIngredients((prev) => (prev.includes(ing) ? prev.filter((item) => item !== ing) : [...prev, ing]));
+    const removing = selectedIngredients.includes(ing);
+    setSelectedIngredients((prev) => (removing ? prev.filter((item) => item !== ing) : [...prev, ing]));
+
+    if (removing) {
+      if (ing.includes('Onion')) {
+        triggerDrama('CRY', '😭', 'Bina Pyaaz ke?! Indian kitchen mein ispe FIR hoti hai!', 86);
+      } else if (ing.includes('Paneer')) {
+        triggerDrama('CRY', '💔', 'Paneer hata diya? Hostel wali garibi wapas aa gayi!', 82);
+      } else {
+        triggerDrama('ROAST', '😒', `${ing} ko fridge mein wapas fek diya? Himmat dekho!`, 58);
+      }
+    } else {
+      if (ing.includes('Maggi')) {
+        triggerDrama('PANIC', '🚨', '2:30 AM B.Tech survival mode activated! Paani ubaalo!', 85);
+      } else if (ing.includes('Paneer')) {
+        triggerDrama('HYPE', '💎', 'OHO AMEER LOG! Paneer aa gaya toh party pakki!', 76);
+      } else if (ing.includes('Egg')) {
+        triggerDrama('SHAME', '🫣', 'Darwaza band kar lo, padosi ko Anda fry ki smell aayegi!', 78);
+      } else {
+        triggerDrama('HYPE', '✨', `Wah! ${ing} se aaj zindagi chamakne wali hai!`, 52);
+      }
+    }
   };
 
   const handleAddIngredient = (ing: string) => {
@@ -328,27 +400,75 @@ export default function App() {
     setSelectedIngredients((prev) =>
       prev.some((item) => item.toLowerCase() === ing.toLowerCase()) ? prev : [...prev, ing],
     );
+    triggerDrama('PANIC', '🤯', `ARREY "${ing}"?! Yeh kaunsi nayi MasterChef invention aa gayi!`, 84);
+  };
+
+  const handleBudgetChange = (nextBudget: number) => {
+    setBudget(nextBudget);
+    if (budgetDramaTimerRef.current) window.clearTimeout(budgetDramaTimerRef.current);
+    budgetDramaTimerRef.current = window.setTimeout(() => {
+      if (nextBudget <= 75) {
+        triggerDrama('CRY', '😭', `Sirf ₹${nextBudget}?! Isme toh sirf garam paani aur umeed milegi!`, 91);
+      } else if (nextBudget >= 325) {
+        triggerDrama('HYPE', '🤑', `₹${nextBudget}!! Ambani ji ko bhi bula lein kya dinner pe?!`, 88);
+      }
+    }, 280);
+  };
+
+  const handleTimeChange = (nextTime: number) => {
+    setTime(nextTime);
+    if (nextTime === 15) {
+      triggerDrama('PANIC', '⚡', '15 min?! Itni jaldi toh chai bhi offend ho jaati hai!', 83);
+    } else if (nextTime >= 45) {
+      triggerDrama('ROAST', '😴', '45+ min? Itne der mein MP Nagar ka traffic bhi khul jaata!', 64);
+    } else {
+      triggerDrama('HYPE', '👌', '30 min — bilkul balanced Bhopali cooking pace!', 48);
+    }
+  };
+
+  const handleMoodChange = (nextMood: Mood) => {
+    setMood(nextMood);
+    if (nextMood === 'Funny') triggerDrama('HYPE', '😂', 'Funny mode ON — haso, par pyaaz mat jala dena!', 62);
+    else if (nextMood === 'Entertainment') triggerDrama('HYPE', '🎬', 'Popcorn chhodo, tadka aur beats chalao!', 66);
+    else if (nextMood === 'Learning') triggerDrama('ROAST', '🤓', 'Achanak padhai yaad aa gayi? Aaj Michelin banoge!', 55);
+    else triggerDrama('HYPE', '☕', 'Sukoon mode ON — bilkul Boat Club ki shaam!', 40);
+  };
+
+  const handleEconomyModeChange = (mode: EconomyMode) => {
+    setEconomyMode(mode);
+    if (mode === 'chai-samosa') {
+      triggerDrama('HYPE', '🥟', 'True hostel economics activated: Chai & Samosa ONLY!', 70);
+    } else {
+      triggerDrama('ROAST', '💸', '₹ INR pe wapas? Bade boring bade log ho gaye ho!', 60);
+    }
   };
 
   const handleSurpriseMe = () => {
     const shuffled = [...allIngredients].sort(() => 0.5 - Math.random()).slice(0, 4);
     setSelectedIngredients(shuffled);
-    showToast('Fridge shuffled! Check your new top picks.');
+    triggerDrama('PANIC', '🎰', 'Fridge roulette chal gaya! Jo nikla wahi khana padega!', 82);
     document.getElementById('dishes')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleLeftoverChallenge = () => {
     setSelectedIngredients(['Rice (Chawal)', 'Onion', 'Tomato']);
-    showToast('Leftover rice mode active — zero food waste!');
+    triggerDrama('HYPE', '♻️', 'Mummy khush hui! Kal ke chawal se aaj bacha lo izzat!', 68);
     document.getElementById('dishes')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleShowDishes = () => {
+    triggerDrama('HYPE', '🍽️', 'Lo ji! Chef Tadka ka VIP menu haazir hai!', 58);
     document.getElementById('dishes')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleToggleFavourite = (id: string) => {
-    setFavourites((prev) => (prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]));
+    const isRemoving = favourites.includes(id);
+    setFavourites((prev) => (isRemoving ? prev.filter((f) => f !== id) : [...prev, id]));
+    if (isRemoving) {
+      triggerDrama('CRY', '💔', 'DHOKHA! Dil tod diya bechaari dish ka!', 87);
+    } else {
+      triggerDrama('HYPE', '❤️', 'Dil aa gaya dish par! Ab jaldi bana bhi lena!', 65);
+    }
   };
 
   const handleAddMissingToGrocery = (items: string[]) => {
@@ -358,35 +478,40 @@ export default function App() {
         .filter((item) => !existing.has(item.toLowerCase()))
         .map((item, idx) => ({ id: `groc-${Date.now()}-${idx}`, label: item, checked: false }));
       if (additions.length === 0) {
-        showToast('Already on your Smart Grocery list!');
+        triggerDrama('ROAST', '🙄', 'Pehle se list mein likha hai — kirana store jao bas!', 54);
         return prev;
       }
-      showToast(`Added ${additions.length} item${additions.length > 1 ? 's' : ''} to grocery list!`);
+      triggerDrama('HYPE', '📝', `${additions.length} item list mein daal diye — bhoolna mat!`, 50);
       return [...additions, ...prev];
     });
   };
 
   const handleToggleGrocery = (id: string) => {
     setGroceryList((prev) => prev.map((g) => (g.id === id ? { ...g, checked: !g.checked } : g)));
+    triggerDrama('HYPE', '🫡', 'Ek item done! Adulting level +10!', 45);
   };
 
   const handleAddGrocery = (label: string) => {
     setGroceryList((prev) => [{ id: `groc-${Date.now()}`, label, checked: false }, ...prev]);
+    triggerDrama('HYPE', '🛒', `"${label}" note kar liya! Dhaniya free maangna mat bhoolna!`, 56);
   };
 
   const handleRemoveGrocery = (id: string) => {
     setGroceryList((prev) => prev.filter((g) => g.id !== id));
+    triggerDrama('ROAST', '😤', 'List se hata diya? Fridge mein jaadu se aayega kya?!', 76);
   };
 
   const handleStartCooking = (recipeId: string) => {
     window.location.hash = `#/cooking/${recipeId}`;
     setCookingRecipeId(recipeId);
+    triggerDrama('PANIC', '🔥', 'Apron baandho! Gas jalao! Kitchen war zone shuru!', 88);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleExitCooking = () => {
     window.location.hash = '';
     setCookingRecipeId(null);
+    triggerDrama('HYPE', '🏠', 'Wapas Rasoi mein swagat hai — pet bhar gaya na?', 46);
   };
 
   const handleGoHome = () => {
@@ -427,6 +552,7 @@ export default function App() {
       },
       ...prev,
     ]);
+    triggerDrama('HYPE', '🏆', `ZINDA HAI ${recipe.title}! Photo upload karo — ab asli roast hoga!`, 95);
     spawnEmojiBurst(['🎉', '🍛', '☕', '🥟']);
   };
 
@@ -476,6 +602,13 @@ export default function App() {
           {toast}
         </div>
       )}
+
+      {/* Live Dramatic Overreaction Card (bottom-left) */}
+      <DramaReactor
+        event={dramaEvent}
+        onTriggerRandom={triggerRandomDrama}
+        onDismiss={() => setDramaEvent(null)}
+      />
 
       {/* Fixed Sound Toggle Pill */}
       <button
@@ -529,11 +662,14 @@ export default function App() {
               attendancePct={attendancePct}
               onPressDoNotPress={handlePressDoNotPress}
               onCalmDown={handleCalmDown}
-              onEconomyModeChange={setEconomyMode}
+              onEconomyModeChange={handleEconomyModeChange}
               onReverseCancel={handleReverseCancel}
               onRefuseLogout={handleRefuseLogout}
               onClaimBribeBonus={handleClaimBribeBonus}
-              onBhopalJokeClick={() => spawnEmojiBurst(['☕', '🥟', '🛵'])}
+              onBhopalJokeClick={() => {
+                spawnEmojiBurst(['☕', '🥟', '🛵']);
+                triggerDrama('ROAST', '🛵', 'MP Nagar traffic joke load hua — horn baja diya!', 62);
+              }}
             />
 
             {/* 3. AI Chef Panel */}
@@ -557,10 +693,10 @@ export default function App() {
               mood={mood}
               onToggleIngredient={handleToggleIngredient}
               onAddIngredient={handleAddIngredient}
-              onBudgetChange={setBudget}
-              onTimeChange={setTime}
+              onBudgetChange={handleBudgetChange}
+              onTimeChange={handleTimeChange}
               onVegToggle={handleVegToggle}
-              onMoodChange={setMood}
+              onMoodChange={handleMoodChange}
               onSurpriseMe={handleSurpriseMe}
               onLeftoverChallenge={handleLeftoverChallenge}
               onShowDishes={handleShowDishes}

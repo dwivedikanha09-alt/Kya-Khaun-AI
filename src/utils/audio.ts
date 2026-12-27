@@ -151,3 +151,106 @@ export function playChaosSiren(enabled: boolean): void {
     // Ignore audio errors
   }
 }
+
+export function playCryViolin(enabled: boolean): void {
+  if (!enabled) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    // Sad comical descending "wah-wah-waaah" tones
+    const notes = [
+      { f: 392.0, t: 0, d: 0.14 },
+      { f: 369.99, t: 0.14, d: 0.14 },
+      { f: 349.23, t: 0.28, d: 0.14 },
+      { f: 329.63, t: 0.42, d: 0.42 },
+    ];
+    notes.forEach(({ f, t, d }) => {
+      const start = ctx.currentTime + t;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(f, start);
+      if (t > 0.35) {
+        osc.frequency.exponentialRampToValueAtTime(f * 0.9, start + d);
+      }
+      gain.gain.setValueAtTime(0.04, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + d);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + d + 0.02);
+    });
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+export function playRoastBuzz(enabled: boolean): void {
+  if (!enabled) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'square';
+    const now = ctx.currentTime;
+    osc.frequency.setValueAtTime(170, now);
+    osc.frequency.setValueAtTime(135, now + 0.09);
+    gain.gain.setValueAtTime(0.05, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.24);
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+export function playPanicBeep(enabled: boolean): void {
+  if (!enabled) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    [0, 0.09].forEach((offset) => {
+      const start = ctx.currentTime + offset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(880, start);
+      osc.frequency.exponentialRampToValueAtTime(620, start + 0.07);
+      gain.gain.setValueAtTime(0.06, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.08);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.09);
+    });
+  } catch {
+    // Ignore audio errors
+  }
+}
+
+export function playHypePop(enabled: boolean): void {
+  if (!enabled) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const notes = [440, 554.37, 659.25];
+    notes.forEach((f, idx) => {
+      const start = ctx.currentTime + idx * 0.055;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, start);
+      gain.gain.setValueAtTime(0.07, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.18);
+    });
+  } catch {
+    // Ignore audio errors
+  }
+}
