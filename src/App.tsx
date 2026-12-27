@@ -10,6 +10,7 @@ import { FridgeFinderSection } from './components/FridgeFinderSection';
 import { HeroSection } from './components/HeroSection';
 import { KitchenDiarySection } from './components/KitchenDiarySection';
 import { MummyJokeStrip } from './components/MummyJokeStrip';
+import { Navbar } from './components/Navbar';
 import { RasoiShowcase } from './components/RasoiShowcase';
 import { SpiceCursor } from './components/SpiceCursor';
 import {
@@ -388,6 +389,14 @@ export default function App() {
     setCookingRecipeId(null);
   };
 
+  const handleGoHome = () => {
+    if (cookingRecipeId) {
+      window.location.hash = '';
+      setCookingRecipeId(null);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleNavigateSection = (sectionId: string) => {
     if (cookingRecipeId) {
       window.location.hash = '';
@@ -481,8 +490,15 @@ export default function App() {
         <span>{soundEnabled ? 'Sound On' : 'Sound Off'}</span>
       </button>
 
+      {/* Full-width Sticky Navbar */}
+      <Navbar
+        onNavigateSection={handleNavigateSection}
+        onStartCooking={() => handleStartCooking(featuredHeroDish.id)}
+        onGoHome={handleGoHome}
+      />
+
       {/* Main Content or Cooking Mode View */}
-      <div className="flex-1 relative z-10">
+      <div className="w-full flex-1 relative z-10">
         {activeCookingRecipe ? (
           <CookingModeView
             recipe={activeCookingRecipe}
@@ -493,7 +509,7 @@ export default function App() {
             onUpdateLatestRating={handleUpdateLatestRating}
           />
         ) : (
-          <main className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-5 pb-16 space-y-8 md:space-y-10" id="main-view">
+          <main className="w-full max-w-none px-4 sm:px-6 lg:px-10 xl:px-12 pt-5 pb-16 space-y-8 md:space-y-10" id="main-view">
             {/* 1. Hero Section */}
             <HeroSection
               featuredDish={featuredHeroDish}
