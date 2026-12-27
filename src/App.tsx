@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AiChefSection } from './components/AiChefSection';
+import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { ChaosLabSection } from './components/ChaosLabSection';
 import { CookingModeView } from './components/CookingModeView';
 import { DishCardsGrid } from './components/DishCardsGrid';
@@ -436,6 +437,9 @@ export default function App() {
         chaosLevel >= 3 ? 'chaos-tilted-cards' : ''
       }`}
     >
+      {/* Matching Animated Spice & Lavender Background */}
+      <AmbientBackdrop chaosLevel={chaosLevel} />
+
       {/* Custom Spicy Cursor Trail & Ring (desktop fine pointers) */}
       <SpiceCursor />
 
@@ -478,7 +482,7 @@ export default function App() {
       </button>
 
       {/* Main Content or Cooking Mode View */}
-      <div className="flex-1">
+      <div className="flex-1 relative z-10">
         {activeCookingRecipe ? (
           <CookingModeView
             recipe={activeCookingRecipe}
@@ -584,7 +588,9 @@ export default function App() {
       </div>
 
       {/* 9. Footer */}
-      <Footer onNavigateSection={handleNavigateSection} onStartCooking={handleStartCooking} />
+      <div className="relative z-10">
+        <Footer onNavigateSection={handleNavigateSection} onStartCooking={handleStartCooking} />
+      </div>
     </div>
   );
 }

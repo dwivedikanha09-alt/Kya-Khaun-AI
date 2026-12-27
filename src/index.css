@@ -284,12 +284,62 @@ body {
   );
 }
 
+@keyframes orbDriftOne {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(5vw, 4vh, 0) scale(1.08); }
+}
+
+@keyframes orbDriftTwo {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-6vw, 5vh, 0) scale(1.1); }
+}
+
+@keyframes orbDriftThree {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4vw, -5vh, 0) scale(1.07); }
+}
+
+@keyframes aromaDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.95); opacity: 0.3; }
+  50% { transform: translate3d(14px, -38px, 0) scale(1.18); opacity: 0.85; }
+}
+
+.animate-orb-one {
+  animation: orbDriftOne 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orb-two {
+  animation: orbDriftTwo 19s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orb-three {
+  animation: orbDriftThree 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wave-dash-slow {
+  stroke-dasharray: 18 14;
+  animation: waveDash 12s linear infinite;
+}
+
+.animate-aroma-drift {
+  animation: aromaDrift 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
   .animate-float-delayed,
   .animate-marquee,
   .animate-spin-slow,
   .animate-wave-dash,
+  .animate-wave-dash-slow,
+  .animate-orb-one,
+  .animate-orb-two,
+  .animate-orb-three,
+  .animate-aroma-drift,
   .animate-chaos-shake,
   .animate-chaos-pulse,
   .animate-emoji-burst {
