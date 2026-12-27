@@ -14,6 +14,7 @@ import { MummyJokeStrip } from './components/MummyJokeStrip';
 import { Navbar } from './components/Navbar';
 import { RasoiShowcase } from './components/RasoiShowcase';
 import { SpiceCursor } from './components/SpiceCursor';
+import { WelcomePurposeModal } from './components/WelcomePurposeModal';
 import {
   BASE_INGREDIENTS,
   DEFAULT_SELECTED_INGREDIENTS,
@@ -140,6 +141,7 @@ export default function App() {
   const [cookingRecipeId, setCookingRecipeId] = useState<string | null>(() => getRecipeIdFromHash());
   const [toast, setToast] = useState<string | null>(null);
   const [dramaEvent, setDramaEvent] = useState<DramaEvent | null>(null);
+  const [showWelcomeModal, setShowWelcomeModal] = useState(true);
   const dramaTimerRef = useRef<number | null>(null);
   const budgetDramaTimerRef = useRef<number | null>(null);
 
@@ -577,6 +579,15 @@ export default function App() {
 
       {/* Custom Spicy Cursor Trail & Ring (desktop fine pointers) */}
       <SpiceCursor />
+
+      {/* Welcome Purpose Popup shown on screen open */}
+      <WelcomePurposeModal
+        open={showWelcomeModal}
+        onClose={() => {
+          setShowWelcomeModal(false);
+          triggerDrama('HYPE', '🔥', 'Swagat hai Rasoi mein! Chalo kuch mast banate hain!', 60);
+        }}
+      />
 
       {/* Flying Emoji Burst Overlay */}
       <div className="fixed inset-0 pointer-events-none z-[60] overflow-hidden" aria-hidden="true">
