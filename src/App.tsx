@@ -489,7 +489,7 @@ export default function App() {
             onUpdateLatestRating={handleUpdateLatestRating}
           />
         ) : (
-          <main className="w-full max-w-6xl mx-auto px-4 md:px-6 pt-6 pb-16 space-y-10" id="main-view">
+          <main className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-5 pb-16 space-y-8 md:space-y-10" id="main-view">
             {/* 1. Hero Section */}
             <HeroSection
               featuredDish={featuredHeroDish}

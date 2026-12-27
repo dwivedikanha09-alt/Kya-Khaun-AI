@@ -248,7 +248,7 @@ export function CookingModeView({
   };
 
   return (
-    <section className="w-full max-w-4xl mx-auto px-4 md:px-6 pt-8 pb-20 space-y-6" id="cooking-view">
+    <section className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-8 pb-20 space-y-6" id="cooking-view">
       <div className="flex items-center justify-between gap-4">
         <button
           type="button"

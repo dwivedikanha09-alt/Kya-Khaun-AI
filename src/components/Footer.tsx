@@ -6,7 +6,7 @@ interface FooterProps {
 export function Footer({ onNavigateSection, onStartCooking }: FooterProps) {
   return (
     <footer className="bg-surface-container-low shadow-none w-full">
-      <div className="w-full max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
         <div className="text-center md:text-left">
           <span className="font-headline-md text-headline-md font-bold text-primary block">Kya Khaun AI</span>
           <p className="font-body-sm text-body-sm text-on-surface-variant">
