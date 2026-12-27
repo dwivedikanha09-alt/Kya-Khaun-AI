@@ -77,3 +77,11 @@ export interface ChefPickInsight {
   twist: string;
   wait: string;
 }
+
+export interface DishFeedback {
+  score: string;
+  headline: string;
+  funnyFeedback: string;
+  mummyReaction: string;
+  platingTip: string;
+}

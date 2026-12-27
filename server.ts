@@ -11,7 +11,7 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const app = express();
 
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '10mb' }));
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -183,6 +183,91 @@ app.post('/api/chef/pick-insight', async (req, res) => {
     }
 
     const parsed = JSON.parse(raw) as { why: string; twist: string; wait: string };
+    res.json(parsed);
+  } catch (err) {
+    const formatted = formatGeminiError(err);
+    res.status(formatted.status).json({ error: formatted.message });
+  }
+});
+
+app.post('/api/chef/rate-dish', async (req, res) => {
+  try {
+    const ai = getGeminiClient();
+    if (!ai) {
+      res.status(503).json({
+        error: 'Chef Tadka needs a Gemini API key configured in Settings > Secrets to inspect dish photos.',
+      });
+      return;
+    }
+
+    const imageDataUrl = typeof req.body?.imageDataUrl === 'string' ? req.body.imageDataUrl.trim() : '';
+    const dishTitle = typeof req.body?.dishTitle === 'string' ? req.body.dishTitle.trim() : 'homemade dish';
+
+    const match = imageDataUrl.match(/^data:(image\/(?:jpeg|jpg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+    if (!match) {
+      res.status(400).json({ error: 'Please upload a valid JPG, PNG, or WebP photo of your dish.' });
+      return;
+    }
+
+    const mimeType = match[1] === 'image/jpg' ? 'image/jpeg' : match[1];
+    const base64Data = match[2];
+
+    const interaction = await ai.interactions.create({
+      model: 'gemini-helium',
+      input: [
+        {
+          type: 'image',
+          mime_type: mimeType,
+          data: base64Data,
+        },
+        {
+          type: 'text',
+          text: `The cook just finished making "${dishTitle}". Inspect this photo closely and give genuinely funny, warm, light-hearted Hinglish/Bhopal-flavored feedback based on what you actually see in the image (color, texture, plating, garnish, bowl, messiness — or playfully roast them if it is not actually food!).`,
+        },
+      ],
+      system_instruction: [
+        'You are Chef Tadka, the hilarious, affectionate Indian food judge in Kya Khaun AI.',
+        'React authentically to the photo with witty Hinglish & subtle Bhopal hostel humor (like MP Nagar, Boat Club, cutting chai, hostel mess, Mummy ki chappal, Gordon Sharma ji).',
+        'Keep every joke playful, encouraging, and family-friendly — never mean or abusive.',
+        'If the image does not show food, playfully call it out and give a funny low score like "2.0/10".',
+      ].join(' '),
+      generation_config: {
+        thinking_level: 'low',
+      },
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: {
+          type: 'object',
+          properties: {
+            score: { type: 'string', description: 'Score out of 10, e.g. "8.9/10".' },
+            headline: { type: 'string', description: 'Punchy funny 3-6 word Hinglish verdict title.' },
+            funnyFeedback: {
+              type: 'string',
+              description: '2-3 funny sentences commenting on what is actually visible in the dish photo.',
+            },
+            mummyReaction: { type: 'string', description: 'One short hilarious Mummy reaction line.' },
+            platingTip: { type: 'string', description: 'One practical quick plating or garnish upgrade tip.' },
+          },
+          required: ['score', 'headline', 'funnyFeedback', 'mummyReaction', 'platingTip'],
+        },
+      },
+      store: false,
+    });
+
+    const raw = interaction.output_text?.trim();
+    if (!raw) {
+      res.status(502).json({ error: 'Chef Tadka got speechless staring at your plate! Please try again.' });
+      return;
+    }
+
+    const parsed = JSON.parse(raw) as {
+      score: string;
+      headline: string;
+      funnyFeedback: string;
+      mummyReaction: string;
+      platingTip: string;
+    };
     res.json(parsed);
   } catch (err) {
     const formatted = formatGeminiError(err);

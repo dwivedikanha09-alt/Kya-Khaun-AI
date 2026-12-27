@@ -10,6 +10,7 @@ import { HeroSection } from './components/HeroSection';
 import { KitchenDiarySection } from './components/KitchenDiarySection';
 import { MummyJokeStrip } from './components/MummyJokeStrip';
 import { RasoiShowcase } from './components/RasoiShowcase';
+import { SpiceCursor } from './components/SpiceCursor';
 import {
   BASE_INGREDIENTS,
   DEFAULT_SELECTED_INGREDIENTS,
@@ -419,12 +420,25 @@ export default function App() {
     spawnEmojiBurst(['🎉', '🍛', '☕', '🥟']);
   };
 
+  const handleUpdateLatestRating = useCallback((recipeId: string, rating: string) => {
+    setHistory((prev) => {
+      const idx = prev.findIndex((item) => item.recipeId === recipeId);
+      if (idx === -1) return prev;
+      const next = [...prev];
+      next[idx] = { ...next[idx], rating };
+      return next;
+    });
+  }, []);
+
   return (
     <div
       className={`min-h-screen flex flex-col relative overflow-x-clip ${shaking ? 'animate-chaos-shake' : ''} ${
         chaosLevel >= 3 ? 'chaos-tilted-cards' : ''
       }`}
     >
+      {/* Custom Spicy Cursor Trail & Ring (desktop fine pointers) */}
+      <SpiceCursor />
+
       {/* Flying Emoji Burst Overlay */}
       <div className="fixed inset-0 pointer-events-none z-[60] overflow-hidden" aria-hidden="true">
         {emojiBursts.map((b) => (
@@ -472,6 +486,7 @@ export default function App() {
             soundEnabled={soundEnabled}
             onExit={handleExitCooking}
             onFinishRecipe={handleFinishRecipe}
+            onUpdateLatestRating={handleUpdateLatestRating}
           />
         ) : (
           <main className="w-full max-w-6xl mx-auto px-4 md:px-6 pt-6 pb-16 space-y-10" id="main-view">
